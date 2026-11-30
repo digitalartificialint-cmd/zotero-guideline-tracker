@@ -5,6 +5,13 @@ import { copyFileSync, existsSync, readFileSync } from "node:fs";
 import process from "node:process";
 import console from "node:console";
 
+// CI (GitHub Actions) builds in a fresh checkout and publishes the XPI from
+// .scaffold/build itself; the local copy is only for the developer.
+if (process.env.CI) {
+  console.log("CI: local XPI copy skipped");
+  process.exit(0);
+}
+
 const { version } = JSON.parse(readFileSync("package.json", "utf8"));
 const target = `../zotero-guideline-tracker-${version}.xpi`;
 if (existsSync(target) && process.env.ZGT_OVERWRITE !== "1") {
