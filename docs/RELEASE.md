@@ -37,6 +37,8 @@ The CI workflow (`.github/workflows/ci.yml`) runs lint, type check, unit tests, 
 
 **70 / 70 sources returned a complete result with no error:** 4,858 documents, of which 3,177 were classified as guidelines. Crossref was not part of this run.
 
+**1.2.0 (child and adolescent psychiatry, NICE and WHO added), same day: 106 / 106 complete,** 5,360 documents, 3,627 guidelines. NICE and WHO (15 sources each, one per specialty) added about 210 and 185 guidelines. New sources: AACAP 20 documents / 16 guidelines, AAP 24 / 14, ESCAP 44 / 15, WFADHD 3 / 2, APA 6 / 6, TR consensus child and adolescent psychiatry 2 / 1. The table below is from the 1.0.0 run.
+
 | Group | Source               | Documents | Guidelines | Result   |
 | ----- | -------------------- | --------: | ---------: | -------- |
 | INT   | AACE                 |       109 |         83 | complete |
@@ -114,7 +116,7 @@ Notes:
 
 - Turkish consensus geriatrics returned one document and no guideline. PubMed has very little from that field; this is a known gap, not an error.
 - Counts change as sources publish. A user's catalog differs slightly because it keeps older documents and the user's own filter settings.
-- 15 organizations are **link only**: NICE, WHO, CDC, NCCN, ERA, TİHUD, Ministry of Health, TTOD, AID, Akademik Geriatri D., Türk Geriatri D., TÜSAD, KLİMİK, TARD and Türk Nöroloji D. Reasons are in [CATALOG.md](CATALOG.md).
+- 13 organizations are **link only**: CDC, NCCN, ERA, TİHUD, Ministry of Health, TTOD, AID, Akademik Geriatri D., Türk Geriatri D., TÜSAD, KLİMİK, TARD and Türk Nöroloji D. Reasons are in [CATALOG.md](CATALOG.md).
 
 ## 3. Critical test matrix (AGENTS.md §15)
 

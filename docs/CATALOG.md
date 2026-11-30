@@ -20,7 +20,10 @@ Beklenen yöntemler aşağıda tahmindir; doğrulanınca güncellenir.
 - **Çalışıyor — PubMed (53 INT):** ESC, ACC/AHA, ADA, Endocrine Society, KDIGO, ASH, ELN, EASL, AASLD, ACG, AGA, EULAR, ACR, ESMO, ASCO, ERS, ATS, IDSA, ESCMID, SSC, ESICM, ERC, AHA/ASA, ESO, EAN, AAN, ACP, USPSTF (JAMA tavsiye bildirgeleri), EHA, BSH, ISTH, EASD, ATA, ETA, AACE, ESGE, ECCO, ESPEN, EAACI, WAO, AGS, EuGMS, ESH, HRS, BTS, CHEST, SCCM, AHA ECC, ILAE, IHS, MDS.
 - **Çalışıyor — SITE:** GOLD, GINA (INT); TKD ulusal kılavuzlar sayfası, TKAD, EKMUD, HİDER (ulusal liste; çoğu Sağlık Bakanlığı belgesi), Türk Yoğun Bakım Derneği (TR).
 - **Çalışıyor — dergi üzerinden PubMed (TR):** TKD (Anatol J Cardiol, Turk Kardiyol Dern Ars), THD (Turk J Haematol), TGD (Turk J Gastroenterol), TTD (Turk Thorac J / Thorac Res Pract).
-- **Henüz yalnızca bağlantı:** NICE (içerik sendikasyonu lisans ister), WHO, CDC, NCCN, ERA; TİHUD (liste robots.txt ile kapalı `/api/` adresinden geliyor), Türk Nöroloji D. (kılavuz sayfaları üye girişi istiyor), KLİMİK ve TÜSAD (kılavuz listesi yok), TTOD ve TRD (kılavuz sayfası yok), AID, Akademik/Türk Geriatri (çoğu hasta broşürü), TARD (dinamik arama sayfası), Sağlık Bakanlığı (kısmen HİDER üzerinden). Bu derneklerin dergileri PubMed'de neredeyse yok. TEMD ve THBH 0.5.1'de, Türk Nefroloji D. 0.5.3'te eklendi. 0.5.4: TRD ve TLAR önerileri PubMed'den; onkoloji, allerji, geriatri ve nöroloji için “TR uzlaşı” PubMed kaynakları (dernek değil).
+- **Çalışıyor — NICE (1.2.0):** NICE sitesinin içerik sendikasyonu lisans istediği için site okunmuyor; kılavuzlar PubMed'deki NCBI Bookshelf kitap kayıtlarından alınıyor. Her branş için başlık kelimeleriyle süzülen bir NICE kaynağı (`int.nice-<branş>`).
+- **Çalışıyor — WHO (1.2.0):** NICE gibi NCBI Bookshelf kayıtlarından, her branş için aynı başlık süzgeçleriyle (`int.who-<branş>`); yalnızca İngilizce, yalnızca WHO/PAHO yayıncılı kayıtlar.
+- **Kapsam dışı:** CADDRA (kılavuzları satılıyor ya da yalnızca üyelere açık); eklenmedi.
+- **Henüz yalnızca bağlantı:** CDC, NCCN, ERA; TİHUD (liste robots.txt ile kapalı `/api/` adresinden geliyor), Türk Nöroloji D. (kılavuz sayfaları üye girişi istiyor), KLİMİK ve TÜSAD (kılavuz listesi yok), TTOD ve TRD (kılavuz sayfası yok), AID, Akademik/Türk Geriatri (çoğu hasta broşürü), TARD (dinamik arama sayfası), Sağlık Bakanlığı (kısmen HİDER üzerinden). Bu derneklerin dergileri PubMed'de neredeyse yok. TEMD ve THBH 0.5.1'de, Türk Nefroloji D. 0.5.3'te eklendi. 1.2.0: çocuk ve ergen psikiyatrisi — AACAP, AAP (yalnızca ruh sağlığı), ESCAP, WFADHD, APA PubMed'den; “TR uzlaşı — çocuk ve ergen psikiyatrisi”. 0.5.4: TRD ve TLAR önerileri PubMed'den; onkoloji, allerji, geriatri ve nöroloji için “TR uzlaşı” PubMed kaynakları (dernek değil).
 
 Aşağıdaki tablolardaki "Yöntem" sütunu ilk plandır; güncel durum bu bölümdedir.
 
@@ -179,6 +182,21 @@ Aşağıdaki tablolardaki "Yöntem" sütunu ilk plandır; güncel durum bu böl�
 | INT  | IHS — International Headache Society | PM     |
 | INT  | MDS — Movement Disorder Society      | PM     |
 | TR   | Türk Nöroloji Derneği                | SITE   |
+
+## Çocuk ve Ergen Psikiyatrisi
+
+1.2.0'da eklendi (klinisyen isteği, 2026-11-30).
+
+| Grup | Kuruluş                                                                    | Yöntem |
+| ---- | -------------------------------------------------------------------------- | ------ |
+| INT  | AACAP — American Academy of Child and Adolescent Psychiatry                | PM     |
+| INT  | AAP — American Academy of Pediatrics (yalnızca ruh sağlığı)                | PM     |
+| INT  | ESCAP — Eur Child Adolesc Psychiatry'deki Avrupa kılavuzları (ESSTS, EAGG) | PM     |
+| INT  | WFADHD — World Federation of ADHD                                          | PM     |
+| INT  | APA — American Psychiatric Association (çoğu erişkin)                      | PM     |
+| INT  | NICE (NCBI Bookshelf üzerinden)                                            | PM     |
+| INT  | WHO (NCBI Bookshelf üzerinden; mhGAP dahil)                                | PM     |
+| TR   | TR uzlaşı — çocuk ve ergen psikiyatrisi (PubMed)                           | PM     |
 
 ## Kurallar
 

@@ -30,6 +30,8 @@ export interface PubMedSummary {
   publicationDate?: string;
   pubTypes: string[];
   collectiveAuthors: string[];
+  /** NCBI Bookshelf accession (NBK…) of a book record, such as a NICE guideline. */
+  bookAccession?: string;
 }
 
 function isObj(v: unknown): v is Record<string, unknown> {
@@ -94,7 +96,14 @@ export function parseESummary(text: string): PubMedSummary[] {
     const rec = result[String(uid)];
     if (!isObj(rec) || typeof rec.error === "string") continue;
     const pmid = normalizePMID(String(rec.uid ?? uid));
-    const title = typeof rec.title === "string" ? cleanTitle(rec.title) : "";
+    // Book records (NCBI Bookshelf) have an empty title and a booktitle.
+    const rawTitle =
+      typeof rec.title === "string" && rec.title.trim()
+        ? rec.title
+        : typeof rec.booktitle === "string"
+          ? rec.booktitle
+          : "";
+    const title = cleanTitle(rawTitle);
     if (!pmid || !title) continue;
     const ids = Array.isArray(rec.articleids) ? rec.articleids : [];
     const doiEntry = ids.find(
@@ -110,12 +119,22 @@ export function parseESummary(text: string): PubMedSummary[] {
     const summary: PubMedSummary = { pmid, title, pubTypes, collectiveAuthors };
     const doi = normalizeDOI(doiEntry?.value);
     if (doi) summary.doi = doi;
+    const book = ids.find(
+      (a) =>
+        isObj(a) &&
+        a.idtype === "bookaccession" &&
+        typeof a.value === "string" &&
+        /^NBK\d+$/.test(a.value),
+    ) as { value: string } | undefined;
+    if (book) summary.bookAccession = book.value;
     const journal =
       typeof rec.fulljournalname === "string" && rec.fulljournalname
         ? rec.fulljournalname
-        : typeof rec.source === "string"
+        : typeof rec.source === "string" && rec.source
           ? rec.source
-          : undefined;
+          : typeof rec.publishername === "string" && rec.publishername
+            ? rec.publishername
+            : undefined;
     if (journal) summary.journal = journal;
     const date = parsePubMedDate(rec.sortpubdate, rec.pubdate);
     if (date) summary.publicationDate = date;

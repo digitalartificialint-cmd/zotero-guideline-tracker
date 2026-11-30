@@ -362,6 +362,14 @@ test("inferOrganizations from titles of items that are not in the catalog", () =
     inferOrganizations("A randomized trial of something", CATALOG),
     [],
   );
+  // NICE titles name no organization: the NICE pattern must not claim them.
+  assert.deepEqual(
+    inferOrganizations(
+      "Attention deficit hyperactivity disorder: diagnosis and management",
+      CATALOG,
+    ).filter((id) => id.startsWith("int.nice")),
+    [],
+  );
 });
 
 // ---- PMC Open Access parsers ----

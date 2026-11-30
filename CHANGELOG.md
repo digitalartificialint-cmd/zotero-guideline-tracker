@@ -2,6 +2,23 @@
 
 **Türkçe:** [CHANGELOG.tr.md](CHANGELOG.tr.md)
 
+## 1.2.0 — 2026-11-30
+
+- **New specialty: child and adolescent psychiatry** (requested by clinicians). Sources read from PubMed:
+  - AACAP: Practice Parameters and Clinical Practice Guidelines (J Am Acad Child Adolesc Psychiatry);
+  - AAP: mental-health guidelines and clinical reports only (Pediatrics), such as ADHD, GLAD-PC and autism;
+  - ESCAP: European guidelines in Eur Child Adolesc Psychiatry (ESSTS Tourette guidelines, European ADHD Guidelines Group, ESCAP autism guidance);
+  - World Federation of ADHD: International Consensus Statement;
+  - APA (American Psychiatric Association): practice guidelines. Most are for adults; listed for those that also cover adolescents, such as eating disorders;
+  - "TR consensus — child and adolescent psychiatry": Turkish consensus papers on PubMed (few so far).
+- **NICE in every specialty:** NICE guidelines are now read through PubMed, which indexes them as NCBI Bookshelf book records. One NICE source per specialty, chosen by title words (for example ADHD, autism and depression for child and adolescent psychiatry; heart failure and hypertension for cardiology). About 210 NICE guidelines. They are added to Zotero as books through Zotero's PubMed import and link to the Bookshelf page.
+  - NICE updates a guideline in place, so a new NICE version usually keeps its PubMed record and only the date changes. Update tracking may not show it as a new edition.
+  - The PubMed reader now reads book records (title, publisher, Bookshelf link). A NICE record counts as a guideline only if PubMed tags it as one, and NICE is never guessed as the organization of an item from its title alone.
+- **WHO in every specialty:** WHO guidelines are read the same way (NCBI Bookshelf book records, English only), with the same title-word filters as NICE; for child and adolescent psychiatry, for example, mhGAP and the WHO guidelines on adolescent mental health and on parenting. About 185 WHO guidelines. Records of other publishers that the search also returns are left out.
+- CADDRA (Canadian ADHD guidelines) is not included: its guidelines are sold or available to members only.
+- **Document type:** titles with "practice parameter" or "clinical report" are now classified as full guidelines. This also corrects older AAN "Practice parameter" guidelines, which were "unknown".
+- Live check of all 106 sources: 106/106 complete, 5,360 documents, 3,627 guidelines.
+
 ## 1.1.0 — 2026-11-30
 
 - **License:** from this version the plugin is licensed under the PolyForm Noncommercial License 1.0.0. Commercial use is not allowed; 1.0.0 and earlier stay under AGPL-3.0-or-later. See README "License".

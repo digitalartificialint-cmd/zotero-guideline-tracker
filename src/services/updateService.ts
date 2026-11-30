@@ -123,7 +123,7 @@ export function inferOrganizations(title: string, catalog: Catalog): string[] {
   const out: string[] = [];
   for (const o of catalog.organizations) {
     let hit = false;
-    if (o.pubmed) {
+    if (o.pubmed && !o.pubmed.anonymousTitles) {
       try {
         hit = new RegExp(o.pubmed.titlePattern, "i").test(title);
       } catch {

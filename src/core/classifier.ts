@@ -107,7 +107,7 @@ export function classifyDocument(
   else if (
     relevance === "guideline" &&
     (guidelinePubType ||
-      /guideline|guidance|recommendations|standards of (medical )?care/i.test(
+      /guideline|guidance|recommendations|standards of (medical )?care|practice parameters?|clinical report/i.test(
         base,
       ))
   )

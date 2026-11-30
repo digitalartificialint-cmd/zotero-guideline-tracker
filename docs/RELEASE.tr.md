@@ -41,6 +41,8 @@ GitHub'daki CI iş akışı (`.github/workflows/ci.yml`) her gönderimde şunlar
 
 **70 kaynağın 70'i hatasız ve tam sonuç verdi:** 4.858 belge; bunların 3.177'si kılavuz olarak sınıflandı. Crossref bu çalışmaya dahil değildi.
 
+**1.2.0 (çocuk ve ergen psikiyatrisi, NICE ve WHO eklendi), aynı gün: 106 kaynağın 106'sı tam,** 5.360 belge, 3.627 kılavuz. NICE ve WHO (her biri her branş için bir kaynak, 15'er kaynak) yaklaşık 210 ve 185 kılavuz ekledi. Yeni kaynaklar: AACAP 20 belge / 16 kılavuz, AAP 24 / 14, ESCAP 44 / 15, WFADHD 3 / 2, APA 6 / 6, TR uzlaşı çocuk ve ergen psikiyatrisi 2 / 1. Aşağıdaki tablo 1.0.0 çalışmasından.
+
 | Grup | Kaynak               | Belge | Kılavuz | Sonuç |
 | ---- | -------------------- | ----: | ------: | ----- |
 | INT  | AACE                 |   109 |      83 | tam   |
@@ -118,7 +120,7 @@ Notlar:
 
 - **TR uzlaşı — geriatri:** bir belge döndü, kılavuz yok. PubMed'de bu alanda çok az yayın var; bu bilinen bir eksik, hata değil.
 - **Sayılar değişir:** kaynaklar yeni yayın çıkardıkça sayılar değişir. Kullanıcının kataloğu biraz farklı olabilir; çünkü eski belgeleri ve kullanıcının filtre ayarlarını korur.
-- **Yalnızca bağlantı olan 15 kuruluş:** NICE, WHO, CDC, NCCN, ERA, TİHUD, Sağlık Bakanlığı, TTOD, AID, Akademik Geriatri D., Türk Geriatri D., TÜSAD, KLİMİK, TARD, Türk Nöroloji D. Nedenleri [CATALOG.md](CATALOG.md)'de.
+- **Yalnızca bağlantı olan 13 kuruluş:** CDC, NCCN, ERA, TİHUD, Sağlık Bakanlığı, TTOD, AID, Akademik Geriatri D., Türk Geriatri D., TÜSAD, KLİMİK, TARD, Türk Nöroloji D. Nedenleri [CATALOG.md](CATALOG.md)'de.
 
 ## 3. Kritik test matrisi (AGENTS.md §15)
 

@@ -128,6 +128,47 @@ test("discovery stores classified documents and organization checks", async () =
   assert.equal(again.listDiscovered().length, 2);
 });
 
+test("records of another publisher are left out (WHO on the Bookshelf)", async () => {
+  const { repo } = await newRepo();
+  const who: Organization = {
+    ...orgA,
+    id: "int.who-x",
+    shortName: "WHO — X",
+    pubmed: {
+      term: "W[ti]",
+      titlePattern: ".+",
+      anonymousTitles: true,
+      publisherPattern: "^World Health Organization",
+    },
+  };
+  const book = { doi: undefined, pubTypes: ["Review", "Practice Guideline"] };
+  const { pm } = fakePubMed({
+    "W[ti]": {
+      docs: [
+        sum("1", "WHO guideline on X", {
+          ...book,
+          journal: "World Health Organization",
+        }),
+        sum("2", "X: diagnosis and management", {
+          ...book,
+          journal: "National Institute for Health and Care Excellence (NICE)",
+        }),
+        sum("3", "X in practice", {
+          journal: "World Health Organization",
+          doi: undefined,
+          pubTypes: ["Review"],
+        }),
+      ],
+    },
+  });
+  await new DiscoveryService({ pubmed: pm, repository: repo, now }).run([who]);
+  const docs = repo.listDiscovered();
+  assert.deepEqual(docs.map((d) => d.pmid).sort(), ["1", "3"]);
+  assert.equal(docs.find((d) => d.pmid === "1")!.relevance, "guideline");
+  // anonymous titles: not tagged as a guideline by PubMed -> related
+  assert.equal(docs.find((d) => d.pmid === "3")!.relevance, "related");
+});
+
 test("a second run does not duplicate and joint documents get both organizations", async () => {
   const { repo } = await newRepo();
   const joint = sum("3", "2025 A/B guidelines for Y.");

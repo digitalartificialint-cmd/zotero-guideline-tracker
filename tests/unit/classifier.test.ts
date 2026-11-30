@@ -15,6 +15,63 @@ const PG = ["Journal Article", "Practice Guideline"];
 const cases: Array<
   [string, string, string[], "guideline" | "related", string]
 > = [
+  // Child and adolescent psychiatry (1.2.0).
+  [
+    "int.aacap",
+    "Practice parameter for the assessment and treatment of children and adolescents with tic disorders.",
+    ["Journal Article"],
+    "guideline",
+    "full-guideline",
+  ],
+  [
+    "int.aacap",
+    "Clinical Practice Guideline for the Assessment and Treatment of Children and Adolescents With Anxiety Disorders.",
+    PG,
+    "guideline",
+    "full-guideline",
+  ],
+  [
+    "int.aacap",
+    "Underrepresentation of the Cannabis Youth Treatment Trials in the AACAP Clinical Practice Guideline on Adolescent Substance Use Disorders.",
+    ["Journal Article"],
+    "related",
+    "unknown",
+  ],
+  [
+    "int.aap",
+    "Promoting Optimal Development: Screening for Mental Health, Emotional, and Behavioral Problems: Clinical Report.",
+    ["Journal Article"],
+    "guideline",
+    "full-guideline",
+  ],
+  [
+    "int.aap",
+    "ADHD Diagnosis and Treatment Guidelines: A Historical Perspective.",
+    ["Journal Article"],
+    "related",
+    "unknown",
+  ],
+  [
+    "int.escap",
+    "European clinical guidelines for Tourette syndrome and other tic disorders-version 2.0. Part I: assessment.",
+    PG,
+    "guideline",
+    "full-guideline",
+  ],
+  [
+    "int.escap",
+    "Guideline adherence in German routine care of children and adolescents with ADHD: an observational study.",
+    ["Journal Article"],
+    "related",
+    "unknown",
+  ],
+  [
+    "int.wfadhd",
+    "The World Federation of ADHD International Consensus Statement: 2026 update.",
+    ["Journal Article"],
+    "guideline",
+    "consensus",
+  ],
   [
     "int.esc",
     "2024 ESC Guidelines for the management of atrial fibrillation developed in collaboration with EACTS.",
