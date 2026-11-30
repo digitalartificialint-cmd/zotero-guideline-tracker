@@ -1,0 +1,105 @@
+{
+  "status": "ok",
+  "message-type": "work",
+  "message-version": "1.0.0",
+  "message": {
+    "indexed": {
+      "date-parts": [[2026, 11, 30]],
+      "date-time": "2026-11-30T03:49:08Z",
+      "timestamp": 1796010548922,
+      "version": "4.11.3"
+    },
+    "reference-count": 1248,
+    "publisher": "Oxford University Press (OUP)",
+    "issue": "36",
+    "license": [
+      {
+        "start": {
+          "date-parts": [[2024, 8, 30]],
+          "date-time": "2024-08-30T00:00:00Z",
+          "timestamp": 1724976000000
+        },
+        "content-version": "vor",
+        "delay-in-days": 0,
+        "URL": "https://academic.oup.com/pages/standard-publication-reuse-rights"
+      }
+    ],
+    "content-domain": {
+      "domain": [],
+      "crossmark-restriction": false
+    },
+    "short-container-title": [],
+    "published-print": {
+      "date-parts": [[2024, 9, 29]]
+    },
+    "DOI": "10.1093/eurheartj/ehae176",
+    "type": "journal-article",
+    "created": {
+      "date-parts": [[2024, 8, 30]],
+      "date-time": "2024-08-30T06:13:40Z",
+      "timestamp": 1724998420000
+    },
+    "page": "3314-3414",
+    "source": "Crossref",
+    "is-referenced-by-count": 3459,
+    "title": [
+      "2024 ESC Guidelines for the management of atrial fibrillation developed in collaboration with the European Association for Cardio-Thoracic Surgery (EACTS)"
+    ],
+    "prefix": "10.1093",
+    "volume": "45",
+    "member": "286",
+    "published-online": {
+      "date-parts": [[2024, 8, 30]]
+    },
+    "container-title": ["European Heart Journal"],
+    "original-title": [],
+    "language": "en",
+    "deposited": {
+      "date-parts": [[2026, 8, 9]],
+      "date-time": "2026-08-09T14:02:35Z",
+      "timestamp": 1786284155000
+    },
+    "score": 1,
+    "resource": {
+      "primary": {
+        "URL": "https://academic.oup.com/eurheartj/article/45/36/3314/7738779"
+      }
+    },
+    "subtitle": [],
+    "short-title": [],
+    "issued": {
+      "date-parts": [[2024, 8, 30]]
+    },
+    "references-count": 1248,
+    "journal-issue": {
+      "issue": "36",
+      "published-online": {
+        "date-parts": [[2024, 8, 30]]
+      },
+      "published-print": {
+        "date-parts": [[2024, 9, 29]]
+      }
+    },
+    "URL": "https://doi.org/10.1093/eurheartj/ehae176",
+    "relation": {},
+    "ISSN": ["0195-668X", "1522-9645"],
+    "issn-type": [
+      {
+        "value": "0195-668X",
+        "type": "print"
+      },
+      {
+        "value": "1522-9645",
+        "type": "electronic"
+      }
+    ],
+    "subject": [],
+    "published-other": {
+      "date-parts": [[2024, 9, 21]]
+    },
+    "published": {
+      "date-parts": [[2024, 8, 30]]
+    },
+    "_fixtureNote": "Trimmed: reference, author, assertion, link removed. Retrieved 2026-11-30."
+  }
+}

@@ -1,0 +1,287 @@
+prefs-title = Guideline Tracker
+track-done = Item is now tracked as a guideline.
+track-done-no-tag = Item is tracked, but the library is read-only, so the ZGT:Tracked tag was not added.
+track-already = This item is already tracked.
+untrack-confirm-title = Stop tracking guideline
+untrack-confirm-body = Stop tracking “{ $title }”? The Zotero item itself will not be deleted or changed, except for removing the ZGT:Tracked tag.
+untrack-done = Tracking stopped. The item was kept.
+untrack-done-no-tag = Tracking stopped. The library is read-only, so the ZGT:Tracked tag could not be removed.
+untrack-not-tracked = This item is not tracked.
+error-no-item = Select one item.
+error-not-regular = Only regular bibliographic items can be tracked (not notes or attachments).
+error-deleted = Items in the trash cannot be tracked.
+error-invalid-id = This item has no valid library ID or key.
+error-generic = Guideline Tracker error: { $message }
+storage-recovered = The tracking data file was damaged. It was saved as { $copy } and the last good backup was restored.
+storage-reset = The tracking data file was damaged and no valid backup was found. It was saved as { $copy }; tracking starts empty.
+storage-readonly = The tracking data file was written by a newer version of Guideline Tracker. It will not be changed: { $message }
+storage-failed = Tracking data could not be loaded: { $message }
+catalog-start = Updating guideline catalog from PubMed ({ $count } organizations)…
+catalog-progress = [{ $done }/{ $total }] { $name }
+catalog-done = Catalog updated: { $orgs } organizations, { $added } new records, { $guidelines } guidelines in total.
+catalog-done-with-errors = Catalog updated with errors: { $failed } of { $orgs } organizations failed ({ $failedNames }); their last results were kept. { $added } new records.
+catalog-cancelled = Catalog update cancelled. Results so far were saved.
+catalog-busy = A catalog update is already running.
+catalog-storage-not-ready = Tracking data is not available, so the catalog cannot be updated.
+cat-window-title = Guideline Catalog
+cat-meta = Last update { $date } · { $count } guidelines
+cat-meta-never = The catalog has not been downloaded yet.
+cat-update = Update catalog
+cat-updating = Updating…
+cat-group-int = International
+cat-group-tr = Turkey
+cat-search = Search title, journal, DOI, PMID…
+cat-show-related = Show related papers
+cat-show-corrections = Show corrections
+cat-all-specialties = All specialties
+cat-all-orgs = All
+cat-org-planned = not fetched yet
+cat-col-year = Year
+cat-col-org = Organization
+cat-col-title = Title
+cat-col-kind = Type
+cat-col-status = Status
+cat-select-all = Select all shown
+cat-kind-all = All types
+cat-kind-full-guideline = Guideline
+cat-kind-focused-update = Focused update
+cat-kind-executive-summary = Executive summary
+cat-kind-consensus = Consensus / statement
+cat-kind-supplement = Supplement
+cat-kind-corrigendum = Correction
+cat-kind-draft = Draft
+cat-kind-retraction = Retraction
+cat-kind-unknown = Unclassified
+cat-badge-in-library = ✓ In library
+cat-badge-imported = ✓ Added
+cat-badge-pdf = PDF
+cat-badge-no-pdf = no PDF
+cat-badge-failed = Failed
+cat-badge-withdrawn = ⚠ Retracted
+cat-badge-related = Related paper
+cat-empty-never = No catalog data yet. Click “Update catalog” to download guideline lists from PubMed (takes a few minutes).
+cat-empty-filter = Nothing matches these filters.
+cat-empty-planned = No organization in this specialty is fetched yet.
+cat-empty-tr = Turkish society guidelines are mostly published only on society websites. Fetching them is planned for a later version (Phase 4).
+cat-empty-planned-org = This organization is in the catalog but is not fetched yet.
+cat-footer-count = { $shown } shown
+cat-find-pdf = Download full-text PDF
+cat-find-pdf-help = Order: the organization's public PDF (if robots.txt allows), PMC Open Access, then Zotero's “Find Available PDF” (open access and your configured resolvers, e.g. an institutional proxy). Paywalls are not bypassed; when no free copy exists, the item is added without a PDF.
+cat-import = Add { $count } to Zotero
+cat-cancel-import = Stop
+cat-import-confirm-title = Add guidelines to Zotero
+cat-import-confirm-body = Add { $count } item(s) to My Library? Metadata is fetched by DOI/PMID with Zotero's own lookup{ $pdf ->
+    [1] , and an available PDF is searched for each.
+   *[other] .
+} Items already in the library are skipped. New items are tagged ZGT:Tracked.
+cat-import-progress = Adding { $done }/{ $total }: { $title }
+cat-import-done = Done: { $imported } added, { $exists } already in library, { $failed } failed, { $skipped } not processed.
+cat-status-loading-library = Checking your library…
+cat-status-library-failed = Could not read your library; “in library” marks are unavailable.
+cat-collection-tree = Collection: { $root } / Specialty / Organization
+cat-collection-root = Collection: { $root }
+cat-collection-none = No collection
+cat-collection-help = Where added guidelines are filed. Missing collections are created; existing ones with the same name are reused.
+cat-badge-filed = ✓ Filed in collection
+cat-import-confirm-body2 = { $fresh } new item(s) will be added to My Library{ $existing ->
+    [0] .
+   *[other] , and { $existing } item(s) already in the library will be filed into the collection (nothing else on them changes).
+}{ $hasCollection ->
+    [1] {" "}Collection: { $collection } (created if missing).
+   *[other] {""}
+}{ $pdf ->
+    [1] {" "}An available PDF is searched for each new item.
+   *[other] {""}
+} New items are tagged ZGT:Tracked.
+cat-import-done2 = Done: { $imported } added, { $filed } existing filed into the collection, { $exists } already in library, { $failed } failed, { $skipped } not processed, { $created } collection(s) created.
+cat-site-pdf = site PDF
+cat-site-link = web page
+
+## Phase 5: updates and full-text PDFs
+upd-never = never
+upd-check-all = Check all
+upd-check-one = Check
+upd-cancel = Stop check
+upd-download-pdfs = Download missing PDFs
+upd-download-pdfs-help = For tracked guidelines without a PDF: the organization's public PDF (if robots.txt allows), PMC Open Access, then Zotero's “Find Available PDF” (open access and your configured resolvers). Paywalls are not bypassed.
+upd-filter-attention = Needs attention
+upd-empty-none = No tracked guidelines yet. Track an item (right-click → Track as Guideline) or add guidelines from the catalog.
+upd-empty-attention = Nothing needs attention. Use “Check all” to look for new versions, or show all tracked guidelines.
+upd-empty-filter = No tracked guideline matches the search.
+upd-not-checked = Not checked yet.
+upd-no-candidates = No possible update found in the catalog.
+upd-strength-strong = Strong candidate (official relationship found)
+upd-strength-review = Needs manual review (no official relationship)
+upd-strength-weak = Weak candidate
+upd-status-current = Current
+upd-status-update-available = Update available
+upd-status-partial-update = Focused update
+upd-status-review-required = Review needed
+upd-status-superseded = Superseded
+upd-status-withdrawn = Withdrawn
+upd-status-unknown = Unknown
+upd-status-not-checked = Not checked
+upd-rel-correction = Correction
+upd-rel-retraction = Retraction
+upd-accept = Accept
+upd-accept-help = Add this version to Zotero (with full-text PDF when allowed), link it to the tracked item and record the decision.
+upd-reject = Reject
+upd-undo = Undo
+upd-undo-help = Back to pending
+upd-decided-accepted = Accepted
+upd-decided-rejected = Rejected
+upd-accept-confirm-title = Accept update
+upd-accept-confirm-body = Accept this { $kind } as an update? It is added to Zotero if missing (same collection as the tracked item), its full-text PDF is downloaded when allowed, and both items are linked as related. The tracked item's metadata is not changed; a full new version marks it ZGT:Superseded.
+upd-accepting = Adding the new version…
+upd-accepted = { $imported ->
+    [1] New version added to Zotero
+   *[other] Existing item linked
+ }{ $pdf ->
+    [1] {" "}with full-text PDF.
+   *[other] {" "}(no PDF available).
+ }
+upd-item-missing = The tracked Zotero item no longer exists.
+upd-busy = An update check is already running.
+upd-none-tracked = No tracked guidelines to check.
+upd-start = Checking { $count } tracked guideline(s)…
+upd-phase-catalog = Refreshing the catalog for their organizations…
+upd-phase-crossref = Crossref relations { $done }/{ $total }…
+upd-phase-match = Matching { $done }/{ $total }…
+upd-done = { $checked } checked: { $available } update available, { $review } to review, { $unknown } unknown; { $newCandidates } new candidate(s). Tools → Guideline Dashboard….
+upd-cancelled = Update check cancelled.
+pdf-busy = A PDF download is already running.
+pdf-none-missing = No missing PDFs ({ $existing } already have one).
+pdf-start = Looking for full-text PDFs for { $count } item(s)…
+pdf-progress = { $done }/{ $total }: { $title }
+pdf-done = { $added } PDF(s) added (site { $site }, PMC { $pmc }, Zotero { $zotero }); { $notFound } not freely available, { $failed } failed.
+pdf-cancelled = PDF download cancelled; { $added } added.
+
+## Dashboard (Phase 6)
+dash-title = Guideline Dashboard
+dash-meta = Last check: { $last } · last successful: { $ok }
+dash-open-catalog = Catalog…
+dash-tile-all = Tracked
+dash-pending = { $count ->
+    [one] 1 candidate waiting for your decision
+   *[other] { $count } candidates waiting for your decision
+}
+dash-problems-title = Source problems:
+dash-problem-failed = { $org }: last catalog check failed ({ $date }) — { $count } guideline(s) unknown
+dash-problem-incomplete = { $org }: last catalog check incomplete ({ $date })
+dash-problem-never-checked = { $org }: catalog not checked yet
+dash-problem-link-only = { $org }: link only
+dash-problem-link-only-list = No automatic source (link only): { $orgs }
+dash-problem-link-only-help = These organizations are in the catalog as links only. Their guidelines cannot be checked automatically; results stay "unknown" or "review required".
+dash-problems-more = { $count } more…
+dash-all-orgs = All organizations
+dash-search = Search title, topic, organization, DOI/PMID, candidates
+dash-shown = { $shown } of { $total }
+dash-col-status = Status
+dash-col-guideline = Tracked version
+dash-col-organization = Organization
+dash-col-candidate = Candidate version
+dash-col-last-check = Last check
+dash-col-last-ok = Last successful
+dash-stale-help = The latest check failed; this is the date of the last successful one.
+dash-col-source = Source
+dash-source-pubmed = PubMed/Crossref
+dash-source-site = Official site
+dash-source-link-only = Link only
+dash-select-hint = Select a guideline on the left to see its evidence, candidates and version history. Double-click shows it in Zotero.
+dash-show-in-zotero = Show in Zotero
+dash-open-official = Official page
+dash-checked = Checked { $last } · last successful { $ok }
+dash-sec-status = Status and reasons
+dash-sec-candidates = Candidate versions
+dash-sec-history = Version history
+dash-sec-sources = Sources
+dash-family = Family: { $topic } ({ $org })
+dash-no-family = Not assigned to a guideline family yet (run a check).
+dash-history-empty = No versions known yet. Run a check.
+dash-role-this = this item
+dash-role-tracked = tracked
+dash-role-candidate-pending = candidate
+dash-role-candidate-accepted = accepted
+dash-role-candidate-rejected = rejected
+dash-role-known = known
+dash-partial = partial update
+dash-in-zotero = in Zotero
+dash-ev-organization = Organization
+dash-ev-topic = Topic
+dash-ev-documentType = Document type
+dash-ev-title = Title
+dash-ev-officialRelationship = Official relation
+dash-evidence-source = Found by { $provider } on { $date }:
+dash-source-line = { $org } — { $method } — last catalog check { $date }: { $state }
+dash-check-ok = complete
+dash-check-incomplete = incomplete
+dash-check-failed = failed
+dash-check-never = never
+dash-no-org = The organization could not be identified; the status stays unknown.
+
+sched-candidates-title = New guideline version candidates: { $count }
+sched-candidate-line = { $tracked } → { $candidate } ({ $score })
+sched-more = …and { $count } more
+sched-open-hint = Review them in Tools → Guideline Dashboard…
+sched-catalog-title = New guidelines in the catalog: { $count }
+sched-catalog-line = { $org }: { $title }
+sched-catalog-hint = See Tools → Guideline Catalog…
+sched-failing = The automatic guideline check failed { $count } times in a row; statuses may be out of date.
+sched-status-off = Automatic check: off.
+sched-status-running = Automatic check: running now.
+sched-status-next = Automatic check: next at { $next }.
+sched-status-soon = Automatic check: at the next wake-up (within 15 minutes).
+sched-status-last = Last automatic check: { $last } ({ $result }).
+sched-status-never = No automatic check yet.
+sched-result-ok = successful
+sched-result-failed = failed { $count } times in a row
+
+cmp-title = Guideline Version Comparison
+cmp-busy = A comparison is already running.
+cmp-same-item = Choose two different items.
+cmp-reading = Reading the PDF text: { $title }
+cmp-comparing = Comparing…
+cmp-done = Comparison ready: { $changed } changed, { $onlyA } only in the older, { $onlyB } only in the newer version.
+cmp-error-no-pdf = No PDF file for “{ $message }”. Add the full-text PDF first.
+cmp-error-extract-failed = The PDF text could not be read: { $message }
+cmp-error-busy = A comparison is already running.
+cmp-error-same-item = Choose two different items.
+cmp-choose-title = Compare guideline versions
+cmp-choose-body = Compare with which version?
+cmp-review-status = Review:
+cmp-review-progress = { $done } of { $total } differences marked as reviewed
+cmp-export-md = Export Markdown…
+cmp-export-json = Export JSON…
+cmp-exported = Saved: { $path }
+cmp-file-suffix = comparison
+cmp-sections = Sections: { $matched } matching headings, { $onlyB } only in B, { $onlyA } only in A
+cmp-filter-notable = Grades, numbers, recommendations
+cmp-filter-recommendations = Recommendations
+cmp-filter-changed = Changed
+cmp-filter-only-b = Only in B
+cmp-filter-only-a = Only in A
+cmp-filter-all = All
+cmp-search = Search the differences
+cmp-hide-reviewed = Hide reviewed
+cmp-open-pdf = Open the PDF at this page
+cmp-pdf-missing = The PDF is no longer in the library.
+cmp-kind-changed = changed
+cmp-kind-only-a = only in A (not matched)
+cmp-kind-only-b = only in B (not matched)
+cmp-rec = recommendation
+cmp-no-changes = No differences found in the extracted text.
+cmp-no-match = No differences match this filter.
+cmp-more = Show more ({ $count } left)
+dash-compare = Compare
+dash-compare-help = Compare the PDF text of this version with the tracked one
+dash-link-family = Link editions as related
+dash-link-family-help = Relate each edition in Zotero to the next one (by date)
+dash-archive-old = Archive replaced editions…
+dash-archive-old-help = Add editions replaced by a later full revision to the archive collection (they stay in their other collections)
+archive-collection = Archived Guidelines
+archive-link-title = Link guideline editions
+archive-link-body = Relate { $count } editions of this guideline in Zotero (each to the next by date)? Nothing else is changed.
+archive-linked = New links between editions: { $count }
+archive-title = Archive replaced editions
+archive-body = Add { $count } replaced editions to the collection “{ $path }”? They stay in their current collections; nothing is deleted or changed.
+archive-done = Added to “{ $path }”: { $added } (skipped: { $skipped })

@@ -1,0 +1,319 @@
+/* Guideline dashboard (Phase 6). Shares colours and base rules with catalog.css. */
+#zgt-root.dashboard {
+  grid-template-rows: auto auto auto auto 1fr auto;
+  grid-template-columns: 1fr;
+}
+#zgt-root.dashboard > * {
+  grid-column: 1;
+}
+.dashboard .meta {
+  flex: 1;
+}
+
+/* Summary tiles */
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px 14px 4px;
+  align-items: stretch;
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 104px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--soft);
+  cursor: pointer;
+  text-align: left;
+}
+.tile .count {
+  font-size: 20px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.tile .label {
+  font-size: 11.5px;
+  color: var(--muted);
+}
+.tile.active {
+  outline: 2px solid var(--accent);
+  outline-offset: -1px;
+}
+.tile.bad .count {
+  color: var(--bad);
+}
+.tile.warn .count,
+.tile.attention .count {
+  color: var(--warn);
+}
+.tile.ok .count {
+  color: var(--ok);
+}
+.tiles .pending-note {
+  align-self: center;
+  color: var(--muted);
+  font-size: 12px;
+  margin-left: 6px;
+  flex: 1;
+  min-width: 220px;
+}
+.tiles .pending-note .auto {
+  margin-top: 4px;
+}
+
+/* Source problems */
+.problems {
+  display: none;
+}
+.problems.visible {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  align-items: center;
+  margin: 6px 14px 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--warn) 10%, Canvas);
+  font-size: 12px;
+}
+.problems .problem.failed {
+  color: var(--bad);
+}
+.problems .problem.link-only,
+.problems .problem.never-checked {
+  color: var(--muted);
+}
+.problems a {
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.dashboard .toolbar .shown {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* Main split: table + detail */
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(320px, 1fr);
+  min-height: 0;
+  border-top: 1px solid var(--line);
+}
+.table-wrap {
+  overflow: auto;
+  min-height: 0;
+}
+table.rows tr {
+  cursor: default;
+}
+table.rows tbody tr:hover {
+  background: var(--soft);
+}
+table.rows tr.selected,
+table.rows tr.selected:hover {
+  background: color-mix(in srgb, var(--accent) 18%, Canvas);
+}
+table.rows td.title .sub {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+table.rows td.date,
+table.rows td.src,
+table.rows td.org,
+table.rows td.cand {
+  white-space: nowrap;
+  font-size: 12px;
+}
+table.rows td.date.stale {
+  color: var(--warn);
+}
+.cand .more {
+  color: var(--muted);
+}
+.score {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.score.strong {
+  color: var(--ok);
+}
+.score.review {
+  color: var(--warn);
+}
+.score.weak,
+.score.decided {
+  color: var(--muted);
+}
+.badge.muted {
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.badge.small {
+  font-size: 10.5px;
+  padding: 0 5px;
+  margin-left: 5px;
+}
+
+.detail {
+  overflow: auto;
+  min-height: 0;
+  padding: 10px 16px 24px;
+  border-left: 1px solid var(--line);
+}
+.detail h2 {
+  font-size: 15px;
+  margin: 4px 0 2px;
+}
+.detail h3 {
+  font-size: 12.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin: 16px 0 6px;
+}
+.detail .sub {
+  color: var(--muted);
+  font-size: 12px;
+}
+.detail .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-top: 8px;
+}
+.detail a {
+  cursor: pointer;
+}
+.detail a:hover {
+  text-decoration: underline;
+}
+.status-box {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+ul.reasons {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 12px;
+}
+.cand-box {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 8px 0;
+}
+.cand-box.rejected {
+  opacity: 0.6;
+}
+.cand-head {
+  display: flex;
+  gap: 8px;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.cand-head .year,
+.cand-head .kind {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.evidence {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 3px 8px;
+  align-items: center;
+  margin: 8px 0 4px;
+  font-size: 11.5px;
+}
+.evidence .ev-label {
+  color: var(--muted);
+}
+.evidence .bar {
+  height: 6px;
+  border-radius: 3px;
+  background: var(--line);
+  overflow: hidden;
+}
+.evidence .fill {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+.evidence .ev-val {
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+}
+.history .hist {
+  display: grid;
+  grid-template-columns: 44px 120px 1fr auto;
+  gap: 8px;
+  align-items: baseline;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12.5px;
+}
+.history .hist .year {
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.history .hist .kind {
+  color: var(--muted);
+  font-size: 11.5px;
+}
+.history .hist.role-this {
+  background: var(--soft);
+}
+.history .hist.role-candidate-rejected {
+  opacity: 0.55;
+}
+.history .zlink {
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+.badge.role-this {
+  border: 1px solid var(--accent);
+}
+.badge.role-candidate-accepted {
+  color: var(--ok);
+  border: 1px solid var(--ok);
+}
+.badge.role-candidate-pending {
+  color: var(--warn);
+  border: 1px solid var(--warn);
+}
+.badge.role-candidate-rejected,
+.badge.role-known,
+.badge.role-tracked {
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.none {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 4px 0;
+}
+.empty.error {
+  color: var(--bad);
+}
+
+/* Phase 8: compare / archive actions in the version history */
+.history .zlinks {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.history .zlink {
+  cursor: pointer;
+  color: LinkText;
+}
+.detail .history + .actions {
+  margin-top: 8px;
+}

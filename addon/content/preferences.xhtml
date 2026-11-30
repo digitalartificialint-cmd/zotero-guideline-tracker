@@ -1,0 +1,93 @@
+<linkset>
+  <html:link rel="localization" href="__addonRef__-preferences.ftl" />
+</linkset>
+<groupbox onload="Zotero.__addonInstance__.lifecycle.preferencesLoaded(window)">
+  <label><html:h2 data-l10n-id="pref-title"></html:h2></label>
+  <checkbox
+    id="zotero-prefpane-__addonRef__-trackingEnabled"
+    preference="trackingEnabled"
+    data-l10n-id="pref-tracking-enabled"
+  />
+  <checkbox
+    id="zotero-prefpane-__addonRef__-autoCheckEnabled"
+    preference="autoCheckEnabled"
+    data-l10n-id="pref-auto-check"
+  />
+  <hbox align="center">
+    <label
+      control="zotero-prefpane-__addonRef__-checkIntervalHours"
+      data-l10n-id="pref-interval"
+    />
+    <menulist
+      id="zotero-prefpane-__addonRef__-checkIntervalHours"
+      native="true"
+    >
+      <menupopup>
+        <menuitem value="6" data-l10n-id="pref-interval-6" />
+        <menuitem value="12" data-l10n-id="pref-interval-12" />
+        <menuitem value="24" data-l10n-id="pref-interval-24" />
+        <menuitem value="168" data-l10n-id="pref-interval-168" />
+      </menupopup>
+    </menulist>
+  </hbox>
+  <checkbox
+    id="zotero-prefpane-__addonRef__-notifyEnabled"
+    preference="notifyEnabled"
+    data-l10n-id="pref-notify"
+  />
+  <checkbox
+    id="zotero-prefpane-__addonRef__-trackDrafts"
+    preference="trackDrafts"
+    data-l10n-id="pref-track-drafts"
+  />
+  <checkbox
+    id="zotero-prefpane-__addonRef__-autoDownloadPdf"
+    preference="autoDownloadPdf"
+    data-l10n-id="pref-auto-pdf"
+  />
+  <html:p data-l10n-id="pref-scheduler-note"></html:p>
+  <html:p id="zotero-prefpane-__addonRef__-schedulerStatus"></html:p>
+</groupbox>
+<groupbox>
+  <label><html:h2 data-l10n-id="pref-sources-title"></html:h2></label>
+  <html:p data-l10n-id="pref-sources-note"></html:p>
+  <hbox align="center">
+    <html:label
+      for="zotero-prefpane-__addonRef__-collectionRootName"
+      data-l10n-id="pref-collection-root"
+    ></html:label>
+    <html:input
+      type="text"
+      id="zotero-prefpane-__addonRef__-collectionRootName"
+      preference="collectionRootName"
+    ></html:input>
+  </hbox>
+  <hbox align="center">
+    <html:label
+      for="zotero-prefpane-__addonRef__-contactEmail"
+      data-l10n-id="pref-contact-email"
+    ></html:label>
+    <html:input
+      type="email"
+      id="zotero-prefpane-__addonRef__-contactEmail"
+      preference="contactEmail"
+    ></html:input>
+  </hbox>
+  <hbox align="center">
+    <html:label
+      for="zotero-prefpane-__addonRef__-ncbiApiKey"
+      data-l10n-id="pref-ncbi-key"
+    ></html:label>
+    <html:input
+      type="password"
+      id="zotero-prefpane-__addonRef__-ncbiApiKey"
+      preference="ncbiApiKey"
+    ></html:input>
+  </hbox>
+</groupbox>
+<vbox>
+  <html:label
+    data-l10n-id="pref-help"
+    data-l10n-args='{"time": "__buildTime__","name": "__addonName__","version":"__buildVersion__"}'
+  ></html:label>
+</vbox>
