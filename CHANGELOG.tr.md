@@ -2,6 +2,23 @@
 
 **English:** [CHANGELOG.md](CHANGELOG.md)
 
+## 1.2.0 — 2026-11-30
+
+- **Yeni branş: çocuk ve ergen psikiyatrisi** (klinisyenlerin isteği). PubMed'den okunan kaynaklar:
+  - AACAP: Practice Parameter ve Clinical Practice Guideline yayınları (J Am Acad Child Adolesc Psychiatry);
+  - AAP: yalnızca ruh sağlığı kılavuzları ve klinik raporları (Pediatrics), ör. DEHB, GLAD-PC, otizm;
+  - ESCAP: Eur Child Adolesc Psychiatry dergisindeki Avrupa kılavuzları (ESSTS Tourette kılavuzları, Avrupa DEHB Kılavuz Grubu, ESCAP otizm rehberi);
+  - Dünya DEHB Federasyonu: Uluslararası Uzlaşı Bildirisi;
+  - APA (Amerikan Psikiyatri Birliği): uygulama kılavuzları. Çoğu erişkinler için; ergenleri de kapsayanlar (ör. yeme bozuklukları) için listelendi;
+  - "TR uzlaşı — çocuk ve ergen psikiyatrisi": PubMed'deki Türkiye uzlaşı yayınları (şimdilik az).
+- **Her branşta NICE:** NICE kılavuzları artık PubMed üzerinden okunuyor; PubMed bunları NCBI Bookshelf kitap kaydı olarak dizinliyor. Her branş için başlık kelimeleriyle seçilen bir NICE kaynağı var (ör. çocuk ve ergen psikiyatrisinde DEHB, otizm, depresyon; kardiyolojide kalp yetmezliği, hipertansiyon). Yaklaşık 210 NICE kılavuzu. Zotero'ya, Zotero'nun PubMed içe aktarmasıyla kitap olarak eklenir ve Bookshelf sayfasına bağlanır.
+  - NICE kılavuzunu yerinde günceller; yeni NICE sürümü çoğunlukla aynı PubMed kaydında kalır, yalnızca tarihi değişir. Güncelleme takibi bunu yeni baskı olarak göstermeyebilir.
+  - PubMed okuyucusu artık kitap kayıtlarını okuyor (başlık, yayıncı, Bookshelf bağlantısı). NICE kaydı ancak PubMed onu kılavuz olarak etiketlemişse kılavuz sayılır; bir öğenin kuruluşu yalnızca başlığına bakılarak NICE diye tahmin edilmez.
+- **Her branşta WHO:** WHO kılavuzları da aynı yolla okunuyor (NCBI Bookshelf kitap kayıtları, yalnızca İngilizce), NICE'la aynı başlık süzgeçleriyle; örneğin çocuk ve ergen psikiyatrisinde mhGAP ile WHO'nun ergen ruh sağlığı ve ebeveynlik kılavuzları. Yaklaşık 185 WHO kılavuzu. Aramanın getirdiği başka yayıncıların kayıtları alınmaz.
+- CADDRA (Kanada DEHB kılavuzları) eklenmedi: kılavuzları satılıyor ya da yalnızca üyelere açık.
+- **Belge türü:** başlığında "practice parameter" ya da "clinical report" geçenler artık tam kılavuz sayılıyor. Bu, AAN'ın "bilinmiyor" görünen eski "Practice parameter" kılavuzlarını da düzeltir.
+- 106 kaynağın canlı kontrolü: 106/106 tam, 5.360 belge, 3.627 kılavuz.
+
 ## 1.1.0 — 2026-11-30
 
 - **Lisans:** bu sürümden itibaren eklenti PolyForm Noncommercial License 1.0.0 ile lisanslanıyor. Ticari kullanım yasak; 1.0.0 ve öncesi AGPL-3.0-or-later ile kalıyor. Ayrıntı README'nin "Lisans" bölümünde.

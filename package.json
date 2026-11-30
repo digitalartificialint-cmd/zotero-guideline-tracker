@@ -1,7 +1,7 @@
 {
   "name": "zotero-guideline-tracker",
   "type": "module",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Track, archive and compare clinical practice guideline versions in Zotero.",
   "config": {
     "addonName": "Guideline Tracker",

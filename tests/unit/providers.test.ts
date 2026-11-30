@@ -17,6 +17,9 @@ import {
   defaultHttpOptions,
 } from "../../src/net/http.ts";
 import type { HttpRequest } from "../../src/net/http.ts";
+import { toDiscoveredDocument } from "../../src/services/discoveryService.ts";
+import { CATALOG } from "../../src/catalog/catalogData.ts";
+import { getOrganization } from "../../src/catalog/catalog.ts";
 
 const fx = (p: string) =>
   readFileSync(new URL(`../fixtures/${p}`, import.meta.url), "utf8");
@@ -67,6 +70,41 @@ test("ESummary skips error records", () => {
     recs.map((r) => r.pmid),
     ["2"],
   );
+});
+
+test("ESummary reads NCBI Bookshelf records (NICE guidelines)", () => {
+  const recs = parseESummary(fx("pubmed/esummary-nice-books.json"));
+  const adhd = recs.find((r) => r.pmid === "29634174")!;
+  assert.equal(
+    adhd.title,
+    "Attention deficit hyperactivity disorder: diagnosis and management",
+  );
+  assert.equal(adhd.bookAccession, "NBK493361");
+  assert.equal(
+    adhd.journal,
+    "National Institute for Health and Care Excellence (NICE)",
+  );
+  assert.equal(adhd.publicationDate, "2019-09-01");
+  assert.deepEqual(adhd.pubTypes, ["Review", "Practice Guideline"]);
+  assert.equal(adhd.doi, undefined);
+});
+
+test("NICE book records link to the Bookshelf; reviews and evidence reviews are related", () => {
+  const org = getOrganization(CATALOG, "int.nice-cocuk-ergen-psikiyatri")!;
+  const pattern = new RegExp(org.pubmed!.titlePattern, "i");
+  const recs = parseESummary(fx("pubmed/esummary-nice-books.json"));
+  const docs = new Map(
+    recs.map((r) => [
+      r.pmid,
+      toDiscoveredDocument(r, org, pattern, "2026-11-30T00:00:00Z"),
+    ]),
+  );
+  const adhd = docs.get("29634174")!;
+  assert.equal(adhd.relevance, "guideline");
+  assert.equal(adhd.kind, "full-guideline");
+  assert.equal(adhd.url, "https://www.ncbi.nlm.nih.gov/books/NBK493361/");
+  assert.equal(docs.get("35192265")!.relevance, "related");
+  assert.equal(docs.get("33211453")!.relevance, "related");
 });
 
 test("parsePubMedDate", () => {

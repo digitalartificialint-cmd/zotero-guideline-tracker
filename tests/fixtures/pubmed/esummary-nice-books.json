@@ -1,0 +1,351 @@
+{
+  "header": {
+    "type": "esummary",
+    "version": "0.3"
+  },
+  "result": {
+    "uids": ["33211453", "29634174", "35192265"],
+    "33211453": {
+      "uid": "33211453",
+      "pubdate": "2020 Nov",
+      "epubdate": "",
+      "source": "",
+      "authors": [
+        {
+          "name": "Janssens A",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Eke H",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Price A",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Newlove-Delgado T",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Blake S",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Ani C",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Asherson P",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Beresford B",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Emmens T",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Hollis C",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Logan S",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Paul M",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Sayal K",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Young S",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Ford T",
+          "authtype": "Author",
+          "clusterid": ""
+        }
+      ],
+      "lastauthor": "Ford T",
+      "title": "",
+      "sorttitle": "transition from children s services to adult services for young people with attention deficit hyperactivity disorder the catch us mixed methods study",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "lang": ["eng"],
+      "nlmuniqueid": "",
+      "issn": "",
+      "essn": "",
+      "pubtype": ["Review"],
+      "recordstatus": "PubMed",
+      "pubstatus": "ppublish",
+      "articleids": [
+        {
+          "idtype": "bookaccession",
+          "idtypen": 8,
+          "value": "NBK563954"
+        },
+        {
+          "idtype": "pubmed",
+          "idtypen": 1,
+          "value": "33211453"
+        },
+        {
+          "idtype": "doi",
+          "idtypen": 3,
+          "value": "10.3310/hsdr08420"
+        }
+      ],
+      "history": [
+        {
+          "pubstatus": "accepted",
+          "date": "2020/03/01 00:00"
+        }
+      ],
+      "references": [],
+      "attributes": ["Has Abstract"],
+      "pmcrefcount": "",
+      "fulljournalname": "",
+      "elocationid": "",
+      "doctype": "book",
+      "srccontriblist": [
+        {
+          "name": "Janssens A",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Eke H",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Price A",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Newlove-Delgado T",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Blake S",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Ani C",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Asherson P",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Beresford B",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Emmens T",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Hollis C",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Logan S",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Paul M",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Sayal K",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Young S",
+          "authtype": "Author",
+          "clusterid": ""
+        },
+        {
+          "name": "Ford T",
+          "authtype": "Author",
+          "clusterid": ""
+        }
+      ],
+      "booktitle": "The transition from children’s services to adult services for young people with attention deficit hyperactivity disorder: the CATCh-uS mixed-methods study",
+      "medium": "",
+      "edition": "",
+      "publisherlocation": "Southampton (UK)",
+      "publishername": "NIHR Journals Library",
+      "srcdate": "2020 Nov",
+      "reportnumber": "",
+      "availablefromurl": "http://www.ncbi.nlm.nih.gov/books/NBK563954/",
+      "locationlabel": "",
+      "doccontriblist": [],
+      "docdate": "",
+      "bookname": "ukhsdr0842",
+      "chapter": "",
+      "sortpubdate": "2020/11/01 00:00",
+      "sortfirstauthor": "Janssens A",
+      "vernaculartitle": ""
+    },
+    "29634174": {
+      "uid": "29634174",
+      "pubdate": "2019 Sep",
+      "epubdate": "",
+      "source": "",
+      "authors": [],
+      "lastauthor": "",
+      "title": "",
+      "sorttitle": "attention deficit hyperactivity disorder diagnosis and management",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "lang": ["eng"],
+      "nlmuniqueid": "",
+      "issn": "",
+      "essn": "",
+      "pubtype": ["Review", "Practice Guideline"],
+      "recordstatus": "PubMed",
+      "pubstatus": "ppublish",
+      "articleids": [
+        {
+          "idtype": "bookaccession",
+          "idtypen": 8,
+          "value": "NBK493361"
+        },
+        {
+          "idtype": "pubmed",
+          "idtypen": 1,
+          "value": "29634174"
+        }
+      ],
+      "history": [],
+      "references": [],
+      "attributes": ["Has Abstract"],
+      "pmcrefcount": "",
+      "fulljournalname": "",
+      "elocationid": "",
+      "doctype": "book",
+      "srccontriblist": [],
+      "booktitle": "Attention deficit hyperactivity disorder: diagnosis and management",
+      "medium": "",
+      "edition": "",
+      "publisherlocation": "London",
+      "publishername": "National Institute for Health and Care Excellence (NICE)",
+      "srcdate": "2019 Sep",
+      "reportnumber": "",
+      "availablefromurl": "http://www.ncbi.nlm.nih.gov/books/NBK493361/",
+      "locationlabel": "",
+      "doccontriblist": [],
+      "docdate": "",
+      "bookname": "niceng87",
+      "chapter": "",
+      "sortpubdate": "2019/09/01 00:00",
+      "sortfirstauthor": "",
+      "vernaculartitle": ""
+    },
+    "35192265": {
+      "uid": "35192265",
+      "pubdate": "2018 Mar",
+      "epubdate": "",
+      "source": "",
+      "authors": [
+        {
+          "name": "National Guideline Centre (UK)",
+          "authtype": "CollectiveName",
+          "clusterid": ""
+        }
+      ],
+      "lastauthor": "National Guideline Centre (UK)",
+      "title": "",
+      "sorttitle": "withdrawal from pharmacological treatment and drug holidays attention deficit hyperactivity disorder diagnosis and management evidence review i",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "lang": ["eng"],
+      "nlmuniqueid": "",
+      "issn": "",
+      "essn": "",
+      "pubtype": ["Review"],
+      "recordstatus": "PubMed",
+      "pubstatus": "ppublish",
+      "articleids": [
+        {
+          "idtype": "bookaccession",
+          "idtypen": 8,
+          "value": "NBK578102"
+        },
+        {
+          "idtype": "pubmed",
+          "idtypen": 1,
+          "value": "35192265"
+        }
+      ],
+      "history": [],
+      "references": [],
+      "attributes": ["Has Abstract"],
+      "pmcrefcount": "",
+      "fulljournalname": "",
+      "elocationid": "",
+      "doctype": "book",
+      "srccontriblist": [
+        {
+          "name": "National Guideline Centre (UK)",
+          "authtype": "CollectiveName",
+          "clusterid": ""
+        }
+      ],
+      "booktitle": "Withdrawal from pharmacological treatment and drug holidays: Attention deficit hyperactivity disorder: diagnosis and management: Evidence review I",
+      "medium": "",
+      "edition": "",
+      "publisherlocation": "London",
+      "publishername": "National Institute for Health and Care Excellence (NICE)",
+      "srcdate": "2018 Mar",
+      "reportnumber": "",
+      "availablefromurl": "http://www.ncbi.nlm.nih.gov/books/NBK578102/",
+      "locationlabel": "",
+      "doccontriblist": [],
+      "docdate": "",
+      "bookname": "niceng87er9",
+      "chapter": "",
+      "sortpubdate": "2018/03/01 00:00",
+      "sortfirstauthor": "National Guideline Centre (UK)",
+      "vernaculartitle": ""
+    }
+  }
+}

@@ -101,6 +101,16 @@ export function toDiscoveredDocument(
   nowIso: string,
 ): DiscoveredDocument {
   const c = classifyDocument(s.title, s.pubTypes, pattern);
+  if (
+    org.pubmed?.anonymousTitles &&
+    c.relevance === "guideline" &&
+    !s.pubTypes.some((t) => t === "Practice Guideline" || t === "Guideline")
+  ) {
+    c.relevance = "related";
+    c.kind = "unknown";
+    c.publicationStatus = "unknown";
+    c.reasons.push("not tagged as a guideline by PubMed");
+  }
   const doc: DiscoveredDocument = {
     id: documentId(s),
     organizationIds: [org.id],
@@ -125,6 +135,8 @@ export function toDiscoveredDocument(
   if (s.doi) doc.doi = s.doi;
   if (s.journal) doc.journal = s.journal;
   if (s.publicationDate) doc.publicationDate = s.publicationDate;
+  if (s.bookAccession)
+    doc.url = `https://www.ncbi.nlm.nih.gov/books/${s.bookAccession}/`;
   return doc;
 }
 
@@ -357,9 +369,14 @@ export class DiscoveryService {
         `${search.ids.length - summaries.length} PubMed records could not be read`,
       );
     }
-    const docs = summaries.map((s) =>
-      toDiscoveredDocument(s, org, pattern, checkedAt),
-    );
+    // Records of another publisher are not this organization's documents
+    // at all (not even "related"): leave them out.
+    const publisher = org.pubmed!.publisherPattern
+      ? new RegExp(org.pubmed!.publisherPattern, "i")
+      : undefined;
+    const docs = summaries
+      .filter((s) => !publisher || publisher.test(s.journal ?? ""))
+      .map((s) => toDiscoveredDocument(s, org, pattern, checkedAt));
     return { docs, complete, warnings };
   }
 

@@ -6,16 +6,18 @@ A Zotero plugin for clinicians and researchers. It finds clinical practice guide
 
 It does not interpret guidelines or give clinical advice. Every finding links back to its source, and nothing in your library is replaced or deleted without your confirmation.
 
-Version 1.1.0 · Interface in English and Turkish · Free for noncommercial use ([license](#license))
+Version 1.2.0 · Interface in English and Turkish · Free for noncommercial use ([license](#license))
 
 ## What it does
 
 - **Guideline catalog** (Tools → Guideline Catalog…):
-  - 70 sources read automatically from PubMed and from organizations' public websites:
-    - 53 international organizations, such as ESC, ACC/AHA, ADA, KDIGO, IDSA, ERS, ATS, GOLD and GINA;
+  - Specialties: internal medicine and its subspecialties, cardiology, pulmonology, infectious diseases, intensive care, neurology, and child and adolescent psychiatry.
+  - 106 sources read automatically from PubMed and from organizations' public websites:
+    - 58 international organizations, such as ESC, ACC/AHA, ADA, KDIGO, IDSA, ERS, ATS, GOLD, GINA, AACAP and AAP;
+    - NICE and WHO guidelines, for every specialty (30 sources, read through PubMed's NCBI Bookshelf records);
     - 13 Turkish medical societies;
-    - 4 Turkish consensus sources.
-  - 15 more organizations (NICE, WHO, CDC, NCCN, some Turkish societies) are listed as links only; see [docs/CATALOG.md](docs/CATALOG.md).
+    - 5 Turkish consensus sources.
+  - 13 more organizations (CDC, NCCN, ERA, some Turkish societies) are listed as links only; see [docs/CATALOG.md](docs/CATALOG.md).
   - Browse by specialty, organization and document type (full guideline, focused update, executive summary, consensus, draft, correction…).
   - Selected guidelines go to your library, with the full-text PDF where one is legally available.
 - **Update tracking:**
@@ -102,6 +104,7 @@ What it sends:
 
 - **Matching:** whether a newer document is a new edition is decided by rules (organization, topic, document type, title, official links), not by a person.
   - Without an official link (Crossref update relation), a candidate always needs your review.
+  - NICE and WHO may update a guideline in place: the new version usually keeps the same PubMed record with a new date, so it may not be shown as a new edition. Check the NICE page for its last update.
 - **Sources:** some societies' websites cannot be read automatically. They are behind a login, load their list with JavaScript, or are closed by robots.txt. These are listed as "link only"; see [docs/CATALOG.md](docs/CATALOG.md).
 - **Comparison:**
   - Tables are compared as lines of text.

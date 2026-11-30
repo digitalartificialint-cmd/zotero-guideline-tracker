@@ -37,7 +37,7 @@
 - [x] Minimal trigger: Tools → Update Guideline Catalog (no catalog browser yet)
 - [x] Live check of all 27 configured organizations (2026-11-30): all complete, 2,599 records, 1,540 classified as guidelines
 - [x] Run inside Zotero — the user ran the catalog update in Zotero
-- [x] Remaining INT organizations on PubMed — done in 0.4.0 except ERA (ambiguous acronym), NICE, WHO, CDC, NCCN
+- [x] Remaining INT organizations on PubMed — done in 0.4.0 except ERA (ambiguous acronym), NICE, WHO, CDC, NCCN (NICE and WHO added in 1.2.0)
 
 ### Known limitations
 
@@ -68,7 +68,7 @@
 - [x] `url:` documents, schema 3, import as "report" + permitted PDF, URL-based in-library detection
 - [x] Saved-page fixtures and tests (103 unit tests)
 - [ ] Run inside Zotero — importing a report item with PDF not yet tried (Turkish guidelines were seen in the catalog)
-- [ ] Still link-only (no static list, JavaScript-rendered, robots-blocked or licence-restricted): NICE (syndication licence), WHO, CDC, NCCN, ERA; TİHUD (list comes from /api/, which robots.txt disallows), Türk Nöroloji D. (guideline pages need a member login), KLİMİK (no guideline list; news posts only), TTOD, TRD (no guideline page), AID, Akademik/Türk Geriatri (mostly patient brochures), TÜSAD (no guideline list), TARD (Akademi search page, dynamic), Sağlık Bakanlığı (partly covered through HİDER). Their journals are hardly in PubMed (checked 2026-11-30). TEMD and THBH added in 0.5.1.
+- [ ] Still link-only (no static list, JavaScript-rendered, robots-blocked or licence-restricted): CDC, NCCN, ERA; TİHUD (list comes from /api/, which robots.txt disallows), Türk Nöroloji D. (guideline pages need a member login), KLİMİK (no guideline list; news posts only), TTOD, TRD (no guideline page), AID, Akademik/Türk Geriatri (mostly patient brochures), TÜSAD (no guideline list), TARD (Akademi search page, dynamic), Sağlık Bakanlığı (partly covered through HİDER). Their journals are hardly in PubMed (checked 2026-11-30). TEMD and THBH added in 0.5.1.
 
 ### Known limitations
 
@@ -180,6 +180,16 @@ Not implemented, by the user's decision (2026-11-30); the plugin connects to no 
 - [x] Template-derived code rewritten: bootstrap.js, src/main.ts, src/lifecycle.ts, src/platform/ (strings, prefs, windows, log, popups, file dialog); template utils/hooks/addon/index removed; new icons; own build config, CI/release workflows, dependabot, .env.example, eslint config; VS Code settings and template bots removed
 - [x] Tests: license text, Required Notice, notices file, template files absent (196 unit tests)
 - [ ] Run inside Zotero (start-up, menus, preferences pane, popups, export dialog) — CI start-up test on Linux; macOS by the user
+
+## 1.2.0 — Child and adolescent psychiatry
+
+- [x] New specialty `cocuk-ergen-psikiyatri`; PubMed sources AACAP, AAP (mental health only), ESCAP, WFADHD, APA; TR consensus source
+- [x] Classifier: "practice parameter" and "clinical report" titles are full guidelines; classifier tests with real titles
+- [x] NICE for every specialty through PubMed's NCBI Bookshelf records (`int.nice-<specialty>`, title-word topic filters); PubMed reader reads book records; NICE pattern marked `anonymousTitles` (needs the guideline publication type; not used to infer organizations)
+- [x] WHO for every specialty the same way (`int.who-<specialty>`, English only; `publisherPattern` drops other publishers' records); shared `SPECIALTY_TOPICS`
+- [x] Live check of all 106 sources (2026-11-30): 106/106 complete, 5,360 documents, 3,627 guidelines
+- [ ] NICE updates guidelines in place (same PubMed record, new date): detect this as an update
+- [ ] Run inside Zotero: catalog update and the new specialty in the catalog window
 
 ## Next
 

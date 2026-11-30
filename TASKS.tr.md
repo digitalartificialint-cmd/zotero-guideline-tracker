@@ -37,7 +37,7 @@
 - [x] En basit tetikleyici: Araçlar → Kılavuz Kataloğunu Güncelle (henüz katalog penceresi yok)
 - [x] Yapılandırılmış 27 kuruluşun canlı kontrolü (2026-11-30): hepsi tam, 2.599 kayıt, 1.540'ı kılavuz
 - [x] Zotero içinde çalıştırma — kullanıcı katalog güncellemesini Zotero'da çalıştırdı
-- [x] Kalan INT kuruluşları PubMed'de — 0.4.0'da yapıldı; ERA (belirsiz kısaltma), NICE, WHO, CDC, NCCN hariç
+- [x] Kalan INT kuruluşları PubMed'de — 0.4.0'da yapıldı; ERA (belirsiz kısaltma), NICE, WHO, CDC, NCCN hariç (NICE ve WHO 1.2.0'da eklendi)
 
 ### Bilinen sınırlar
 
@@ -69,7 +69,7 @@
 - [x] Kaydedilmiş sayfa örnekleri ve testler (103 birim testi)
 - [ ] Zotero içinde çalıştırma — PDF'li rapor kaydı eklemesi Zotero'da henüz denenmedi (Türk kılavuzlarının katalogda göründüğü doğrulandı)
 - [ ] Hâlâ yalnızca bağlantı olanlar (statik liste yok, JavaScript ile yükleniyor, robots.txt ile kapalı ya da lisans gerektiriyor):
-  - Uluslararası: NICE (içerik sendikasyonu lisansı), WHO, CDC, NCCN, ERA.
+  - Uluslararası: CDC, NCCN, ERA.
   - Türkiye:
     - TİHUD: liste robots.txt'nin yasakladığı /api/ adresinden geliyor.
     - Türk Nöroloji D.: kılavuz sayfaları üye girişi istiyor.
@@ -243,6 +243,16 @@ Kullanıcı kararıyla (2026-11-30) yapılmadı; eklenti hiçbir yapay zekâ hiz
   - VS Code ayarları ve şablon botları kaldırıldı.
 - [x] Testler: lisans metni, Required Notice, bildirim dosyası, şablon dosyalarının yokluğu (196 birim testi)
 - [ ] Zotero içinde çalıştırma (açılış, menüler, ayarlar sayfası, bildirimler, dışa aktarma penceresi) — Linux'ta CI açılış testi; macOS'ta kullanıcı
+
+## 1.2.0 — Çocuk ve ergen psikiyatrisi
+
+- [x] Yeni branş `cocuk-ergen-psikiyatri`; PubMed kaynakları AACAP, AAP (yalnızca ruh sağlığı), ESCAP, WFADHD, APA; TR uzlaşı kaynağı
+- [x] Sınıflandırıcı: "practice parameter" ve "clinical report" başlıkları tam kılavuz; gerçek başlıklarla sınıflandırıcı testleri
+- [x] Her branş için NICE, PubMed'deki NCBI Bookshelf kayıtlarından (`int.nice-<branş>`, başlık kelimesi süzgeçleri); PubMed okuyucusu kitap kayıtlarını okuyor; NICE kalıbı `anonymousTitles` (kılavuz yayın türü şart; kuruluş tahmininde kullanılmaz)
+- [x] Her branş için WHO, aynı yolla (`int.who-<branş>`, yalnızca İngilizce; `publisherPattern` başka yayıncıların kayıtlarını atar); ortak `SPECIALTY_TOPICS`
+- [x] 106 kaynağın canlı kontrolü (2026-11-30): 106/106 tam, 5.360 belge, 3.627 kılavuz
+- [ ] NICE kılavuzları yerinde güncelliyor (aynı PubMed kaydı, yeni tarih): bunu güncelleme olarak algılamak
+- [ ] Zotero içinde çalıştırma: katalog güncellemesi ve katalog penceresinde yeni branş
 
 ## Sıradaki
 

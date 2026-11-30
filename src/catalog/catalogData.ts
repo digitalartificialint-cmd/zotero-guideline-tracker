@@ -21,6 +21,7 @@ const S = {
   enf: "enfeksiyon",
   ybu: "yogun-bakim",
   nor: "noroloji",
+  cap: "cocuk-ergen-psikiyatri",
 } as const;
 
 function pm(
@@ -121,6 +122,66 @@ function trConsensus(
   );
 }
 
+/** NICE guidelines in the NCBI Bookshelf, which PubMed indexes as books. */
+const NICE_TERM =
+  'pubmed books[sb] AND "National Institute for Health and Care Excellence" AND "Practice Guideline"[pt]';
+/** Bookshelf also holds manuals and evidence reviews; keep guidelines. */
+const NICE_PATTERN = String.raw`^(?!.*\b(evidence reviews?|surveillance|manual|methods guide|process guide|appendix|appendices)\b).+`;
+
+/**
+ * NICE guidelines of one specialty: PubMed's Bookshelf records filtered by
+ * title words. NICE updates a guideline in place, so a new version usually
+ * keeps its PubMed record and only the date changes.
+ */
+function nice(specialty: string, label: string, topic: string): Organization {
+  return pm(
+    `int.nice-${specialty}`,
+    `NICE — ${label}`,
+    `National Institute for Health and Care Excellence — ${label}`,
+    [specialty],
+    `${NICE_TERM} AND ${topic}`,
+    NICE_PATTERN,
+    {
+      pubmed: {
+        term: `${NICE_TERM} AND ${topic}`,
+        titlePattern: NICE_PATTERN,
+        anonymousTitles: true,
+      },
+      officialUrl: "https://www.nice.org.uk/guidance",
+      note: "NICE kılavuzları NCBI Bookshelf üzerinden (PubMed kitap kaydı); konu başlık kelimeleriyle süzülür.",
+    },
+  );
+}
+
+const WHO_TERM =
+  'pubmed books[sb] AND "World Health Organization" AND "Practice Guideline"[pt] AND english[la]';
+
+/**
+ * WHO guidelines of one specialty, from PubMed's Bookshelf records. The
+ * search also returns a few books of other publishers; the publisher check
+ * keeps WHO (and its regional office PAHO).
+ */
+function who(specialty: string, label: string, topic: string): Organization {
+  return pm(
+    `int.who-${specialty}`,
+    `WHO — ${label}`,
+    `World Health Organization — ${label}`,
+    [specialty],
+    `${WHO_TERM} AND ${topic}`,
+    NICE_PATTERN,
+    {
+      pubmed: {
+        term: `${WHO_TERM} AND ${topic}`,
+        titlePattern: NICE_PATTERN,
+        anonymousTitles: true,
+        publisherPattern: String.raw`^(World Health Organization|Pan American Health Organization)`,
+      },
+      officialUrl: "https://www.who.int/publications/who-guidelines",
+      note: "WHO kılavuzları NCBI Bookshelf üzerinden (PubMed kitap kaydı); konu başlık kelimeleriyle süzülür.",
+    },
+  );
+}
+
 function planned(
   id: string,
   group: "int" | "tr",
@@ -141,6 +202,84 @@ function planned(
     ...extra,
   };
 }
+
+/**
+ * Title words that place a NICE or WHO guideline (NCBI Bookshelf records,
+ * which carry no specialty) in a specialty. A guideline may match several.
+ */
+const SPECIALTY_TOPICS: Array<[string, string, string]> = [
+  [
+    S.dah,
+    "Dahiliye",
+    '(obesity[ti] OR overweight[ti] OR multimorbidity[ti] OR alcohol[ti] OR tobacco[ti] OR smoking[ti] OR "vitamin D"[ti] OR "medicines optimisation"[ti] OR "acutely ill"[ti] OR "medical emergencies"[ti] OR "physical activity"[ti] OR "suspected sepsis"[ti] OR "venous thromboembolism"[ti])',
+  ],
+  [
+    S.hem,
+    "Hematoloji",
+    '(anaemia[ti] OR anemia[ti] OR haematolog*[ti] OR haemophilia[ti] OR "blood transfusion"[ti] OR "sickle cell"[ti] OR thrombocytopeni*[ti] OR "venous thromboembolic"[ti] OR "venous thromboembolism"[ti] OR myeloma[ti] OR lymphoma[ti] OR leukaemia[ti] OR myelodysplastic[ti])',
+  ],
+  [
+    S.end,
+    "Endokrinoloji",
+    '(diabetes[ti] OR thyroid[ti] OR adrenal[ti] OR pituitary[ti] OR obesity[ti] OR osteoporosis[ti] OR menopause[ti] OR "fragility fracture"[ti])',
+  ],
+  [
+    S.gas,
+    "Gastroenteroloji",
+    '(gastro*[ti] OR liver[ti] OR hepat*[ti] OR cirrhosis[ti] OR pancreatitis[ti] OR coeliac[ti] OR crohn*[ti] OR "ulcerative colitis"[ti] OR "inflammatory bowel"[ti] OR dyspepsia[ti] OR "irritable bowel"[ti] OR gallstone*[ti] OR "gastrointestinal bleeding"[ti] OR "gastro-oesophageal"[ti] OR barrett*[ti])',
+  ],
+  [S.nef, "Nefroloji", "(kidney[ti] OR renal[ti] OR dialysis[ti])"],
+  [
+    S.rom,
+    "Romatoloji",
+    '(arthritis[ti] OR spondyloarthritis[ti] OR gout[ti] OR lupus[ti] OR osteoarthritis[ti] OR vasculitis[ti] OR "giant cell"[ti] OR rheumat*[ti])',
+  ],
+  [
+    S.onk,
+    "Onkoloji",
+    "(cancer[ti] OR cancers[ti] OR neoplasm*[ti] OR carcinoma[ti] OR melanoma[ti] OR tumour*[ti] OR tumor*[ti] OR sarcoma[ti] OR myeloma[ti] OR lymphoma[ti] OR leukaemia[ti])",
+  ],
+  [
+    S.all,
+    "Allerji",
+    "(allerg*[ti] OR anaphyla*[ti] OR urticaria[ti] OR angioedema[ti] OR rhinitis[ti])",
+  ],
+  [
+    S.ger,
+    "Geriatri",
+    '(dementia[ti] OR delirium[ti] OR falls[ti] OR "older people"[ti] OR frailty[ti] OR "care homes"[ti] OR "older adults"[ti])',
+  ],
+  [
+    S.kar,
+    "Kardiyoloji",
+    '(heart[ti] OR cardiac[ti] OR hypertension[ti] OR "atrial fibrillation"[ti] OR "chest pain"[ti] OR "acute coronary"[ti] OR myocardial[ti] OR cardiovascular[ti] OR angina[ti] OR lipid*[ti] OR "transient loss of consciousness"[ti] OR "peripheral arterial"[ti] OR "aortic"[ti])',
+  ],
+  [
+    S.gog,
+    "Göğüs",
+    '(asthma[ti] OR "chronic obstructive"[ti] OR COPD[ti] OR pneumonia[ti] OR "lung cancer"[ti] OR pulmonary[ti] OR tuberculosis[ti] OR bronchiectasis[ti] OR "sleep apnoea"[ti] OR respiratory[ti] OR "cystic fibrosis"[ti]) NOT (neonatal[ti] OR preterm[ti])',
+  ],
+  [
+    S.enf,
+    "Enfeksiyon",
+    '(infection[ti] OR infections[ti] OR sepsis[ti] OR antimicrobial[ti] OR antibiotic*[ti] OR tuberculosis[ti] OR HIV[ti] OR "hepatitis B"[ti] OR "hepatitis C"[ti] OR meningitis[ti] OR "Lyme disease"[ti] OR pneumonia[ti] OR cellulitis[ti] OR "surgical site"[ti] OR (COVID-19[ti] AND (managing[ti] OR "long-term"[ti])))',
+  ],
+  [
+    S.ybu,
+    "Yoğun bakım",
+    '("critically ill"[ti] OR "critical illness"[ti] OR sepsis[ti] OR "intravenous fluid"[ti] OR "intravenous fluids"[ti] OR "acutely ill"[ti] OR "major trauma"[ti] OR "head injury"[ti] OR "acute kidney"[ti] OR delirium[ti] OR "medical emergencies"[ti])',
+  ],
+  [
+    S.nor,
+    "Nöroloji",
+    '(epilepsy[ti] OR epilepsies[ti] OR stroke[ti] OR "multiple sclerosis"[ti] OR parkinson*[ti] OR headache*[ti] OR migraine[ti] OR dementia[ti] OR "motor neurone"[ti] OR "transient loss of consciousness"[ti] OR spasticity[ti] OR "neuropathic pain"[ti] OR "head injury"[ti] OR neurolog*[ti] OR "transient ischaemic"[ti])',
+  ],
+  [
+    S.cap,
+    "Çocuk ve ergen psikiyatrisi",
+    '(("attention deficit"[ti] OR autism[ti] OR "eating disorders"[ti] OR "self-harm"[ti] OR "conduct disorders"[ti] OR "attachment difficulties"[ti] OR maltreatment[ti] OR "post-traumatic stress"[ti] OR "obsessive-compulsive"[ti] OR "social anxiety"[ti] OR mhGAP[ti]) OR ((children[ti] OR "young people"[ti] OR "under 19s"[ti] OR adolescen*[ti]) AND (depression[ti] OR psychosis[ti] OR schizophrenia[ti] OR bipolar[ti] OR "mental health"[ti] OR anxiety[ti] OR "antisocial behaviour"[ti])))',
+  ],
+];
 
 const configured: Organization[] = [
   pm(
@@ -366,25 +505,63 @@ const configured: Organization[] = [
     '"American College of Physicians"[ti] AND guideline[ti] AND "Ann Intern Med"[ta]',
     String.raw`(A|An)( Living)?( Clinical)?( Practice)? Guideline( Update)? From the American College of Physicians`,
   ),
+  pm(
+    "int.aacap",
+    "AACAP",
+    "American Academy of Child and Adolescent Psychiatry",
+    [S.cap],
+    '"J Am Acad Child Adolesc Psychiatry"[ta] AND ("practice parameter"[ti] OR "practice parameters"[ti] OR "clinical practice guideline"[ti])',
+    String.raw`^(Summary of the )?(Practice Parameters?|Clinical Practice Guideline)\b|^AACAP Official Action`,
+    {
+      note: "Practice Parameter ve Clinical Practice Guideline yayınları (J Am Acad Child Adolesc Psychiatry).",
+    },
+  ),
+  pm(
+    "int.aap",
+    "AAP",
+    "American Academy of Pediatrics",
+    [S.cap],
+    '"Pediatrics"[ta] AND ("Practice Guideline"[pt] OR guideline*[ti] OR "clinical report"[ti] OR recommendation*[ti] OR "practice pathway"[ti]) AND (ADHD[ti] OR attention-deficit*[ti] OR autism[ti] OR autistic[ti] OR depress*[ti] OR anxiety[ti] OR suicid*[ti] OR "mental health"[ti] OR behavio*[ti] OR psychiatr*[ti] OR "substance use"[ti] OR "eating disorder*"[ti])',
+    String.raw`Clinical Practice Guideline|Guidelines for Adolescent Depression in Primary Care|: Clinical Report\.?$|^Clinical report\s*-|Recommendations for Practice and Research|Practice Pathway|^Guidelines for early identification`,
+    {
+      note: "Yalnızca ruh sağlığıyla ilgili kılavuz ve klinik raporlar (Pediatrics). AAP'nin diğer pediatri kılavuzları kapsam dışı.",
+    },
+  ),
+  pm(
+    "int.escap",
+    "ESCAP",
+    "European Society for Child and Adolescent Psychiatry",
+    [S.cap],
+    '"Eur Child Adolesc Psychiatry"[ta] AND (guideline*[ti] OR consensus[ti] OR recommendation*[ti] OR "practice guidance"[ti])',
+    String.raw`^European (clinical )?guidelines?\b|^European guidelines on|ESCAP practice guidance|European ADHD Guidelines Group|updated guidelines by the European society for the study of Tourette|European treatment guideline`,
+    {
+      note: "Derginin (Eur Child Adolesc Psychiatry) yayımladığı Avrupa kılavuzları: ESSTS (Tourette), EAGG (DEHB), ESCAP (otizm).",
+    },
+  ),
+  pm(
+    "int.wfadhd",
+    "WFADHD",
+    "World Federation of ADHD",
+    [S.cap],
+    "World[ti] AND Federation[ti] AND ADHD[ti] AND consensus[ti]",
+    String.raw`World Federation of ADHD International Consensus Statement`,
+  ),
+  pm(
+    "int.apa",
+    "APA",
+    "American Psychiatric Association",
+    [S.cap],
+    '"Am J Psychiatry"[ta] AND "Practice Guideline"[ti] AND "American Psychiatric Association"[ti]',
+    String.raw`American Psychiatric Association Practice Guideline`,
+    {
+      note: "Kılavuzların çoğu erişkinler için; ergenleri de kapsayanlar (ör. yeme bozuklukları) için listelendi.",
+    },
+  ),
+  ...SPECIALTY_TOPICS.map(([s, label, topic]) => nice(s, label, topic)),
+  ...SPECIALTY_TOPICS.map(([s, label, topic]) => who(s, label, topic)),
 ];
 
 const plannedInt: Organization[] = [
-  planned(
-    "int.nice",
-    "int",
-    "NICE",
-    "National Institute for Health and Care Excellence",
-    [S.dah],
-    "site",
-  ),
-  planned(
-    "int.who",
-    "int",
-    "WHO",
-    "World Health Organization",
-    [S.dah, S.enf],
-    "site",
-  ),
   pm(
     "int.uspstf",
     "USPSTF",
@@ -922,6 +1099,12 @@ const plannedTr: Organization[] = [
     [S.ybu],
     "site",
   ),
+  trConsensus(
+    "tr.uzlasi-cocuk-psikiyatri",
+    "Çocuk ve ergen psikiyatrisi",
+    [S.cap],
+    '(child*[ti] OR adolescen*[ti] OR pediatric*[ti] OR paediatric*[ti] OR youth[ti]) AND (psychiatr*[ti] OR ADHD[ti] OR attention*[ti] OR autism*[ti] OR autistic[ti] OR mental[ti] OR depress*[ti] OR anxiety[ti] OR tic[ti] OR tourette*[ti] OR "eating disorder*"[ti] OR suicid*[ti])',
+  ),
   planned(
     "tr.noroloji",
     "tr",
@@ -982,6 +1165,13 @@ export const CATALOG: Catalog = {
     },
     { id: S.ybu, name: { en: "Intensive Care", tr: "Yoğun Bakım" } },
     { id: S.nor, name: { en: "Neurology", tr: "Nöroloji" } },
+    {
+      id: S.cap,
+      name: {
+        en: "Child and Adolescent Psychiatry",
+        tr: "Çocuk ve Ergen Psikiyatrisi",
+      },
+    },
   ],
   organizations: [...configured, ...plannedInt, ...plannedTr],
 };

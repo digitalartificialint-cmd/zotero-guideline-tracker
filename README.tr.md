@@ -6,16 +6,18 @@ Klinisyenler ve araştırmacılar için bir Zotero eklentisi. Klinik uygulama k�
 
 Kılavuzları yorumlamaz, klinik öneri üretmez. Her bulgu kaynağına bağlanır. Onayınız olmadan kütüphanenizde hiçbir şey değiştirilmez veya silinmez.
 
-Sürüm 1.1.0 · Arayüz Türkçe ve İngilizce · Ticari olmayan kullanım için ücretsiz ([lisans](#lisans))
+Sürüm 1.2.0 · Arayüz Türkçe ve İngilizce · Ticari olmayan kullanım için ücretsiz ([lisans](#lisans))
 
 ## Neler yapar
 
 - **Kılavuz kataloğu** (Araçlar → Kılavuz Kataloğu…):
-  - PubMed'den ve kuruluşların herkese açık sitelerinden otomatik okunan 70 kaynak:
-    - 53 uluslararası kuruluş, ör. ESC, ACC/AHA, ADA, KDIGO, IDSA, ERS, ATS, GOLD, GINA;
+  - Branşlar: dahiliye ve yan dalları, kardiyoloji, göğüs hastalıkları, enfeksiyon hastalıkları, yoğun bakım, nöroloji, çocuk ve ergen psikiyatrisi.
+  - PubMed'den ve kuruluşların herkese açık sitelerinden otomatik okunan 106 kaynak:
+    - 58 uluslararası kuruluş, ör. ESC, ACC/AHA, ADA, KDIGO, IDSA, ERS, ATS, GOLD, GINA, AACAP, AAP;
+    - her branş için NICE ve WHO kılavuzları (30 kaynak; PubMed'deki NCBI Bookshelf kayıtlarından okunur);
     - 13 Türk tıp derneği;
-    - 4 "TR uzlaşı" kaynağı.
-  - 15 kuruluş daha (NICE, WHO, CDC, NCCN, bazı Türk dernekleri) yalnızca bağlantı olarak listelenir; nedenleri [docs/CATALOG.md](docs/CATALOG.md)'de.
+    - 5 "TR uzlaşı" kaynağı.
+  - 13 kuruluş daha (CDC, NCCN, ERA, bazı Türk dernekleri) yalnızca bağlantı olarak listelenir; nedenleri [docs/CATALOG.md](docs/CATALOG.md)'de.
   - Branş, kuruluş ve belge türüne göre gezilebilir: tam kılavuz, odaklı güncelleme, yönetici özeti, uzlaşı, taslak, düzeltme…
   - Seçilenler kütüphaneye eklenir; yasal olarak erişilebiliyorsa tam metin PDF'iyle birlikte.
 - **Güncelleme takibi:**
@@ -102,6 +104,7 @@ Ne gönderilir:
 
 - **Eşleştirme:** yeni bir belgenin aynı kılavuzun yeni baskısı olup olmadığına kurallar karar verir (kuruluş, konu, belge türü, başlık, resmî bağlantı); bir insan değil.
   - Resmî bağlantı (Crossref güncelleme ilişkisi) yoksa aday her zaman sizin onayınızı bekler.
+  - NICE ve WHO bir kılavuzu yerinde güncelleyebilir: yeni sürüm çoğunlukla aynı PubMed kaydında yeni bir tarihle kalır, bu yüzden yeni baskı olarak gösterilmeyebilir. Son güncellemeyi NICE sayfasından kontrol edin.
 - **Kaynaklar:** bazı dernek siteleri otomatik okunamıyor. Bunlar üye girişi istiyor, listeyi JavaScript ile yüklüyor ya da robots.txt ile kapalı. Bunlar "yalnızca bağlantı" olarak duruyor; ayrıntı [docs/CATALOG.md](docs/CATALOG.md)'de.
 - **Karşılaştırma:**
   - Tablolar satır satır metin olarak karşılaştırılır.

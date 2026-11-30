@@ -92,7 +92,7 @@ Mevcut package.json dosyasını tamamen değiştirme. Şablonun şemasına göre
 
 ### Kılavuz kataloğu (2026-11-30 kapsam kararı)
 
-- Branş bazlı katalog: Dahiliye ve alt branşları (hematoloji, endokrinoloji, gastroenteroloji/hepatoloji, nefroloji, romatoloji, tıbbi onkoloji, allerji-immünoloji, geriatri), kardiyoloji, göğüs hastalıkları, enfeksiyon hastalıkları, yoğun bakım, nöroloji.
+- Branş bazlı katalog: Dahiliye ve alt branşları (hematoloji, endokrinoloji, gastroenteroloji/hepatoloji, nefroloji, romatoloji, tıbbi onkoloji, allerji-immünoloji, geriatri), kardiyoloji, göğüs hastalıkları, enfeksiyon hastalıkları, yoğun bakım, nöroloji; 1.2.0'dan itibaren çocuk ve ergen psikiyatrisi (klinisyen isteği).
 - Her branşta iki grup: **Uluslararası** (INT) ve **Türkiye** (TR) kılavuzları. Kuruluş listesi: [docs/CATALOG.md](docs/CATALOG.md).
 - Kullanıcı branş → grup → kuruluş seçer; o kuruluşların kılavuz listesi otomatik çekilir (PubMed/Crossref, gerekirse resmî site).
 - Listede kütüphanede olanlar, taslak/tam/kısmi güncelleme ayrımı ve yerine yenisi gelmiş sürümler işaretlenir.

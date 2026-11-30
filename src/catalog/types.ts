@@ -20,6 +20,18 @@ export interface PubMedDiscovery {
    * guideline. Non-matching results are kept as "related".
    */
   titlePattern: string;
+  /**
+   * The title pattern does not name the organization (NICE titles carry no
+   * organization words): it must not be used to guess the organization of
+   * a tracked item, and a record counts as a guideline only if PubMed tags
+   * it as one.
+   */
+  anonymousTitles?: boolean;
+  /**
+   * Regex (source, case-insensitive) the record's journal or book publisher
+   * must match; other records stay "related".
+   */
+  publisherPattern?: string;
 }
 
 /**
