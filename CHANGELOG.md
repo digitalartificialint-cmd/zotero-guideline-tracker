@@ -2,6 +2,18 @@
 
 **Türkçe:** [CHANGELOG.tr.md](CHANGELOG.tr.md)
 
+## 1.1.0 — 2026-11-30
+
+- **License:** from this version the plugin is licensed under the PolyForm Noncommercial License 1.0.0. Commercial use is not allowed; 1.0.0 and earlier stay under AGPL-3.0-or-later. See README "License".
+- **Rewrite of the start-up code:** the parts that came from the AGPL plugin template were written anew so the new license can apply:
+  - start-up (`addon/bootstrap.js`);
+  - entry point and lifecycle (`src/main.ts`, `src/lifecycle.ts`);
+  - helpers for strings, preferences, windows, log, popups and file dialogs (`src/platform/`);
+  - in-Zotero test, build configuration, GitHub workflows and `.env.example`.
+- The template's VS Code settings and bots were removed.
+- **New icon:** a document with a check mark.
+- **Behaviour:** unchanged. 196 unit tests; a test checks that the template files do not come back.
+
 ## 1.0.0 — 2026-11-30
 
 First public release (Phase 10), published on GitHub on 2026-11-30.

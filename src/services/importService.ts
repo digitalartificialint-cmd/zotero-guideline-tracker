@@ -16,6 +16,7 @@ import { ZGT_TAGS, addPluginTag } from "../zotero/itemManager.ts";
 import { addItemToCollection } from "../zotero/collectionManager.ts";
 import { attachFullTextPdf } from "../zotero/pdfManager.ts";
 import type { PdfDeps, PdfSource } from "../zotero/pdfManager.ts";
+import { log } from "../platform/plugin.ts";
 
 export type ImportOutcome =
   | {
@@ -115,7 +116,7 @@ export async function importDocuments(
               ? "added"
               : "already";
         } catch (e) {
-          ztoolkit.log("add existing item to collection failed", e);
+          log("add existing item to collection failed", e);
           collection = "failed";
         }
       }
@@ -165,7 +166,7 @@ export async function importDocuments(
       try {
         await repository?.addTracked(buildTrackedItem(item, new Date()));
       } catch (e) {
-        ztoolkit.log("auto-track failed", e);
+        log("auto-track failed", e);
       }
       let pdf: "added" | "not-found" | "skipped" | "failed" = "skipped";
       let pdfSource: PdfSource | undefined;
@@ -180,11 +181,11 @@ export async function importDocuments(
             pdfSource = r.source;
           } else if (r.status === "exists") pdf = "added";
           else if (r.status === "failed") {
-            ztoolkit.log("PDF download failed", r.error);
+            log("PDF download failed", r.error);
             pdf = "failed";
           } else pdf = "not-found";
         } catch (e) {
-          ztoolkit.log("PDF download failed", e);
+          log("PDF download failed", e);
           pdf = "failed";
         }
       }

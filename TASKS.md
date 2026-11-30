@@ -17,12 +17,12 @@
 - [x] Build and XPI; manual installation steps in README
 - [x] README, docs/PRD.md, docs/ARCHITECTURE.md, docs/ROADMAP.md, TASKS.md, CHANGELOG.md
 - [ ] **Manual run in a GuidelineTrackerDev profile** (docs/MANUAL-TESTS.md) — not done yet
-- [x] Template in-Zotero test (`npm test`) — runs and passes in CI on Linux since 1.0.0
+- [x] In-Zotero start-up test (`npm test`) — runs in CI on Linux
 
 ### Decisions (closed in 1.0.0)
 
 - Add-on ID: `guideline-tracker@example.org` is permanent (it cannot change after publishing); update URL: GitHub releases.
-- License: AGPL-3.0-or-later (the template is AGPL).
+- License: AGPL-3.0-or-later for 1.0.0; PolyForm Noncommercial 1.0.0 from 1.1.0 (template code rewritten).
 - `strict_max_version` 10.* (8.0–10.x); Zotero 11 stays closed until tested.
 
 ## Phase 2 — Catalog Data + PubMed/Crossref Discovery (v0.2.0) — implemented, awaiting manual review in Zotero
@@ -167,12 +167,19 @@ Not implemented, by the user's decision (2026-11-30); the plugin connects to no 
 - [x] Localization: en-US/tr-TR parity test incl. run-time keys (tests/unit/locale.test.ts)
 - [x] Accessibility: keyboard access for all clickable elements, focus kept across re-renders, focus ring, ARIA names/pressed/current, non-colour stale marker, reduced motion
 - [x] Documentation: README (en) + README.tr.md, docs/DEVELOPMENT.md, docs/MANUAL-TESTS.md (1–48), docs/RELEASE.md; Turkish `.tr.md` versions of all English documents
-- [x] License: AGPL-3.0-or-later kept (template is AGPL); LICENSE.txt and THIRD-PARTY-NOTICES.txt in the XPI; test (tests/unit/license.test.ts)
+- [x] License (1.0.0): AGPL-3.0-or-later (template is AGPL; changed in 1.1.0); LICENSE.txt and THIRD-PARTY-NOTICES.txt in the XPI; test (tests/unit/license.test.ts)
 - [x] XPI distribution prepared: GitHub release update.json/XPI URLs, CI runs unit tests
 - [ ] Manual tests in Zotero (dashboard, scheduler, comparison, keyboard, install/upgrade/uninstall) — docs/RELEASE.md §7
 - [ ] Windows and Zotero 8/9 runs (Linux: CI start-up test only)
 - [x] Published 2026-11-30: GitHub release v1.0.0 (XPI + update.json on the `release` tag); CI green (lint, type check, unit tests, build, Zotero start-up test on Linux)
 - [x] `main` branch protected: no deletion or force push; pull requests need lint/build/test to pass
+
+## 1.1.0 — Noncommercial license
+
+- [x] License changed to PolyForm Noncommercial 1.0.0 (user's decision); 1.0.0 stays AGPL
+- [x] Template-derived code rewritten: bootstrap.js, src/main.ts, src/lifecycle.ts, src/platform/ (strings, prefs, windows, log, popups, file dialog); template utils/hooks/addon/index removed; new icons; own build config, CI/release workflows, dependabot, .env.example, eslint config; VS Code settings and template bots removed
+- [x] Tests: license text, Required Notice, notices file, template files absent (196 unit tests)
+- [ ] Run inside Zotero (start-up, menus, preferences pane, popups, export dialog) — CI start-up test on Linux; macOS by the user
 
 ## Next
 

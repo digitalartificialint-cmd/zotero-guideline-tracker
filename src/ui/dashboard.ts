@@ -9,8 +9,8 @@
 import { schedulerStatusText } from "../services/schedulerRuntime.ts";
 import { CATALOG } from "../catalog/catalogData.ts";
 import type { GuidelineKind, UpdateCandidate } from "../core/models.ts";
-import { getString } from "../utils/locale";
-import { isWindowAlive } from "../utils/window";
+import { getString } from "../platform/l10n.ts";
+import { isWindowAlive } from "../platform/windows.ts";
 import { getCatalogRepository } from "../services/catalogService.ts";
 import {
   acceptCandidate,
@@ -65,6 +65,7 @@ import type {
   SourceProblem,
   StatusFilter,
 } from "./dashboardModel.ts";
+import { PLUGIN } from "../platform/plugin.ts";
 
 let win: Window | undefined;
 let unsubscribe: (() => void) | undefined;
@@ -103,8 +104,8 @@ export async function openDashboard(opts: OpenOptions = {}): Promise<void> {
     return;
   }
   const w = Zotero.getMainWindow().openDialog(
-    `chrome://${addon.data.config.addonRef}/content/dashboard.xhtml`,
-    `${addon.data.config.addonRef}-dashboard`,
+    `chrome://${PLUGIN.ref}/content/dashboard.xhtml`,
+    `${PLUGIN.ref}-dashboard`,
     "chrome,dialog=no,resizable,centerscreen,width=1280,height=820",
   ) as Window | null;
   if (!w) return;

@@ -1,7 +1,8 @@
+import { openPopup } from "../platform/plugin.ts";
 export type NotifyType = "default" | "success" | "fail";
 
 export function notify(text: string, type: NotifyType = "default"): void {
-  new ztoolkit.ProgressWindow(addon.data.config.addonName, {
+  openPopup({
     closeOnClick: true,
   })
     .createLine({ text, type })

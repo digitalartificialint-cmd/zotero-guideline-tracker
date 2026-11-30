@@ -2,6 +2,18 @@
 
 **English:** [CHANGELOG.md](CHANGELOG.md)
 
+## 1.1.0 — 2026-11-30
+
+- **Lisans:** bu sürümden itibaren eklenti PolyForm Noncommercial License 1.0.0 ile lisanslanıyor. Ticari kullanım yasak; 1.0.0 ve öncesi AGPL-3.0-or-later ile kalıyor. Ayrıntı README'nin "Lisans" bölümünde.
+- **Başlangıç kodu yeniden yazıldı:** yeni lisansın uygulanabilmesi için AGPL lisanslı eklenti şablonundan gelen parçalar baştan yazıldı:
+  - açılış (`addon/bootstrap.js`);
+  - giriş noktası ve yaşam döngüsü (`src/main.ts`, `src/lifecycle.ts`);
+  - dil, ayarlar, pencere, günlük, bildirim ve dosya penceresi yardımcıları (`src/platform/`);
+  - Zotero içi test, derleme ayarı, GitHub iş akışları ve `.env.example`.
+- Şablonun VS Code ayarları ve botları kaldırıldı.
+- **Yeni simge:** onay işaretli bir belge.
+- **Davranış:** değişmedi. 196 birim testi var; şablon dosyalarının geri gelmediğini bir test denetliyor.
+
 ## 1.0.0 — 2026-11-30
 
 İlk herkese açık sürüm (Faz 10); 2026-11-30'da GitHub'da yayımlandı.

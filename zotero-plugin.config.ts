@@ -1,21 +1,27 @@
+/**
+ * Build settings for zotero-plugin-scaffold (`npm run build`, `npm start`,
+ * `npm test`, `npm run release`). Names and IDs come from package.json.
+ */
 import { defineConfig } from "zotero-plugin-scaffold";
 import pkg from "./package.json";
 
+const { addonName, addonID, addonRef, addonInstance, prefsPrefix } = pkg.config;
+const repo =
+  "https://github.com/digitalartificialint-cmd/zotero-guideline-tracker";
+
 export default defineConfig({
+  name: addonName,
+  id: addonID,
+  namespace: addonRef,
   source: ["src", "addon"],
   dist: ".scaffold/build",
-  name: pkg.config.addonName,
-  id: pkg.config.addonID,
-  namespace: pkg.config.addonRef,
-  // GitHub releases (see docs/RELEASE.md). Zotero reads update.json from the
-  // fixed "release" tag; each version's XPI is attached to its own tag.
-  updateURL:
-    "https://github.com/digitalartificialint-cmd/zotero-guideline-tracker/releases/download/release/update.json",
-  xpiDownloadLink:
-    "https://github.com/digitalartificialint-cmd/zotero-guideline-tracker/releases/download/v{{version}}/{{xpiName}}.xpi",
-
+  // Zotero reads update.json from the fixed "release" tag of GitHub
+  // releases; every version's XPI is attached to its own v<version> tag.
+  updateURL: `${repo}/releases/download/release/update.json`,
+  xpiDownloadLink: `${repo}/releases/download/v{{version}}/{{xpiName}}.xpi`,
   build: {
     assets: ["addon/**/*.*"],
+    // Placeholders such as __addonRef__ in addon/ files are replaced by these.
     define: {
       ...pkg.config,
       author: pkg.author,
@@ -24,26 +30,18 @@ export default defineConfig({
       buildVersion: pkg.version,
       buildTime: "{{buildTime}}",
     },
-    prefs: {
-      prefix: pkg.config.prefsPrefix,
-    },
+    prefs: { prefix: prefsPrefix },
     esbuildOptions: [
       {
-        entryPoints: ["src/index.ts"],
-        define: {
-          __env__: `"${process.env.NODE_ENV}"`,
-        },
+        entryPoints: ["src/main.ts"],
         bundle: true,
         target: "firefox115",
-        outfile: `.scaffold/build/addon/content/scripts/${pkg.config.addonRef}.js`,
+        outfile: `.scaffold/build/addon/content/scripts/${addonRef}.js`,
       },
     ],
   },
-
   test: {
-    waitForPlugin: `() => Zotero.${pkg.config.addonInstance}.data.initialized`,
+    // The plugin is ready once its lifecycle finished startup.
+    waitForPlugin: `() => Zotero.${addonInstance}?.ready === true`,
   },
-
-  // If you need to see a more detailed log, uncomment the following line:
-  // logLevel: "trace",
 });

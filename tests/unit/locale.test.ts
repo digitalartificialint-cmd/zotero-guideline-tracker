@@ -89,7 +89,7 @@ test("locales: menu l10n ids exist in mainWindow.ftl", () => {
     join(ROOT, "src", "zotero", "menuManager.ts"),
     "utf8",
   );
-  const ids = [...src.matchAll(/getLocaleID\("([^"]+)"\)/g)].map((m) => m[1]);
+  const ids = [...src.matchAll(/l10nId\("([^"]+)"\)/g)].map((m) => m[1]);
   assert.ok(ids.length > 10);
   for (const locale of LOCALES) {
     const msgs = ftl(locale, "mainWindow.ftl");

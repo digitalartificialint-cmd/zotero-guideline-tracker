@@ -6,7 +6,7 @@ A Zotero plugin for clinicians and researchers. It finds clinical practice guide
 
 It does not interpret guidelines or give clinical advice. Every finding links back to its source, and nothing in your library is replaced or deleted without your confirmation.
 
-Version 1.0.0 · Interface in English and Turkish · License AGPL-3.0-or-later
+Version 1.1.0 · Interface in English and Turkish · Free for noncommercial use ([license](#license))
 
 ## What it does
 
@@ -122,4 +122,16 @@ What it sends:
 
 ## License
 
-AGPL-3.0-or-later ([LICENSE](LICENSE)). The plugin is built on [windingwind/zotero-plugin-template](https://github.com/windingwind/zotero-plugin-template) (AGPL-3.0-or-later). It bundles [zotero-plugin-toolkit](https://github.com/windingwind/zotero-plugin-toolkit) (MIT); see [addon/THIRD-PARTY-NOTICES.txt](addon/THIRD-PARTY-NOTICES.txt).
+**PolyForm Noncommercial License 1.0.0** ([LICENSE](LICENSE)), from version 1.1.0.
+
+- **Allowed:**
+  - Personal use: study, research, hobby.
+  - Use by noncommercial organizations: universities and other educational institutions, public research bodies, public health and safety organizations, charities and government institutions, whatever their funding.
+  - Changing the plugin and sharing it, for these purposes, with the license and the `Required Notice:` line kept.
+- **Not allowed:** any commercial use. This covers selling the plugin or a modified version, putting it into a paid product or service, and use by companies or for-profit organizations, including private hospitals and clinics.
+- **Commercial use:** needs a separate written license from the copyright holder; ask in [Issues](https://github.com/digitalartificialint-cmd/zotero-guideline-tracker/issues).
+- **Earlier versions:** versions up to and including **1.0.0** were released under AGPL-3.0-or-later. Those copies stay under that license.
+- **Bundled code:** the plugin bundles [zotero-plugin-toolkit](https://github.com/windingwind/zotero-plugin-toolkit) (MIT), which keeps its own license; see [addon/THIRD-PARTY-NOTICES.txt](addon/THIRD-PARTY-NOTICES.txt).
+- **Build tools:** [zotero-plugin-scaffold](https://github.com/zotero-plugin-dev/zotero-plugin-scaffold) is used only to build the plugin and is not part of it.
+
+This is not legal advice.

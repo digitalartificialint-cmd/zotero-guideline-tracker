@@ -6,9 +6,10 @@ import {
   addPluginTag,
   removePluginTag,
 } from "../zotero/itemManager.ts";
-import { getString } from "../utils/locale";
-import { getPref } from "../utils/prefs";
+import { getString } from "../platform/l10n.ts";
+import { getPref } from "../platform/prefs.ts";
 import { notify } from "./notificationService.ts";
+import { log } from "../platform/plugin.ts";
 
 let repository: TrackingRepository | undefined;
 
@@ -59,7 +60,7 @@ export async function trackItem(item: Zotero.Item | undefined): Promise<void> {
       notify(getString("track-done"), "success");
     }
   } catch (e) {
-    ztoolkit.log("trackItem failed", e);
+    log("trackItem failed", e);
     notify(
       getString("error-generic", { args: { message: String(e) } }),
       "fail",
@@ -94,7 +95,7 @@ export async function untrackItem(
       "success",
     );
   } catch (e) {
-    ztoolkit.log("untrackItem failed", e);
+    log("untrackItem failed", e);
     notify(
       getString("error-generic", { args: { message: String(e) } }),
       "fail",

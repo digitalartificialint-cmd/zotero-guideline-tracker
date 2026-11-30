@@ -10,7 +10,7 @@ import { PmcOaClient } from "../providers/pmcOa.ts";
 import { PubMedClient } from "../providers/pubmed.ts";
 import { SiteClient } from "../providers/siteProvider.ts";
 import { zoteroHttpTransport } from "../zotero/httpTransport.ts";
-import { getPref } from "../utils/prefs";
+import { getPref } from "../platform/prefs.ts";
 
 export interface Clients {
   pubmed: PubMedClient;

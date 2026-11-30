@@ -14,8 +14,8 @@ import {
 } from "./dom.ts";
 import type { Organization } from "../catalog/types.ts";
 import type { DiscoveredDocument, GuidelineKind } from "../core/models.ts";
-import { getString } from "../utils/locale";
-import { isWindowAlive } from "../utils/window";
+import { getString } from "../platform/l10n.ts";
+import { isWindowAlive } from "../platform/windows.ts";
 import {
   ALL_SPECIALTIES,
   DEFAULT_FILTER,
@@ -35,7 +35,7 @@ import {
 } from "../catalog/collectionPath.ts";
 import type { CollectionMode } from "../catalog/collectionPath.ts";
 import { CollectionResolver } from "../zotero/collectionManager.ts";
-import { getPref, setPref } from "../utils/prefs";
+import { getPref, setPref } from "../platform/prefs.ts";
 import type { ImportOutcome } from "../services/importService.ts";
 import {
   getCatalogRepository,
@@ -43,6 +43,7 @@ import {
   onCatalogUpdated,
   runCatalogUpdate,
 } from "../services/catalogService.ts";
+import { PLUGIN, log } from "../platform/plugin.ts";
 
 const KINDS: Array<GuidelineKind | "all"> = [
   "all",
@@ -108,8 +109,8 @@ export async function openCatalogWindow(): Promise<void> {
   }
   const main = Zotero.getMainWindow();
   const w = main.openDialog(
-    `chrome://${addon.data.config.addonRef}/content/catalog.xhtml`,
-    `${addon.data.config.addonRef}-catalog`,
+    `chrome://${PLUGIN.ref}/content/catalog.xhtml`,
+    `${PLUGIN.ref}-catalog`,
     "chrome,dialog=no,resizable,centerscreen,width=1200,height=780",
   ) as Window | null;
   if (!w) return;
@@ -133,7 +134,7 @@ export async function openCatalogWindow(): Promise<void> {
     state.index = await LibraryIndex.build(Zotero.Libraries.userLibraryID);
     state.status = "";
   } catch (e) {
-    ztoolkit.log("library index failed", e);
+    log("library index failed", e);
     state.status = getString("cat-status-library-failed");
   }
   render();

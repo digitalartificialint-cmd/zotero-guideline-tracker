@@ -1,12 +1,13 @@
 import { CATALOG } from "../catalog/catalogData.ts";
 import { configuredOrganizations } from "../catalog/catalog.ts";
 import type { TrackingRepository } from "../storage/repository.ts";
-import { getString } from "../utils/locale";
+import { getString } from "../platform/l10n.ts";
 import { getClients } from "./clients.ts";
 import { DiscoveryBusyError, DiscoveryService } from "./discoveryService.ts";
 import type { DiscoveryRunSummary } from "./discoveryService.ts";
 import type { Organization } from "../catalog/types.ts";
 import { notify } from "./notificationService.ts";
+import { log, openPopup } from "../platform/plugin.ts";
 
 let repository: TrackingRepository | undefined;
 let service: DiscoveryService | undefined;
@@ -37,7 +38,7 @@ function buildService(repo: TrackingRepository): DiscoveryService {
     crossref: c.crossref,
     site: c.site,
     repository: repo,
-    log: (m, e) => ztoolkit.log(m, e instanceof Error ? e.message : e),
+    log: (m, e) => log(m, e instanceof Error ? e.message : e),
   });
 }
 
@@ -61,7 +62,7 @@ function emitCatalogUpdated(): void {
     try {
       cb();
     } catch (e) {
-      ztoolkit.log("catalog listener failed", e);
+      log("catalog listener failed", e);
     }
   }
 }
@@ -101,7 +102,7 @@ export async function runCatalogUpdate(): Promise<void> {
     return;
   }
   const orgs = configuredOrganizations(CATALOG);
-  const popup = new ztoolkit.ProgressWindow(addon.data.config.addonName, {
+  const popup = openPopup({
     closeOnClick: false,
     closeTime: -1,
   })

@@ -1,11 +1,9 @@
 Guideline Tracker for Zotero — third-party notices
 ==================================================
 
-Guideline Tracker is licensed under the GNU Affero General Public License,
-version 3 or later (see LICENSE.txt). It is based on
-windingwind/zotero-plugin-template (AGPL-3.0-or-later).
-
-The add-on bundles the following third-party software:
+Guideline Tracker is licensed under the PolyForm Noncommercial License 1.0.0
+(see LICENSE.txt). The add-on bundles the following third-party software,
+which keeps its own license:
 
 ------------------------------------------------------------------------
 zotero-plugin-toolkit 6.0.0 — https://github.com/windingwind/zotero-plugin-toolkit
