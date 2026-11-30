@@ -1,6 +1,8 @@
 # Architecture (as built in v0.3.0)
 
-Target design: [AGENTS.md](../AGENTS.md) §6. Only the parts below exist.
+**Türkçe:** [ARCHITECTURE.tr.md](ARCHITECTURE.tr.md)
+
+Target design: [AGENTS.md](../AGENTS.md) §6. Written for v0.3.0; later modules (`src/compare/`, `src/core/matcher.ts`, `src/core/schedule.ts`, `src/services/scheduler*.ts`, `src/ui/dashboard*.ts`) are described in [TASKS.md](../TASKS.md).
 
 ```text
 src/

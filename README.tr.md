@@ -40,12 +40,12 @@ Sürüm 1.0.0 · Arayüz Türkçe ve İngilizce · Lisans AGPL-3.0-or-later
 
 ## Uyumluluk
 
-| Zotero                                          | Platform | Durum                                                                                                                                                                                                                                                   |
-| ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 10.0.9                                          | macOS    | Geliştirici tarafından kullanıldı: katalog, katalog güncelleme, kılavuz ekleme, sağ tık menüleri. Kılavuz Paneli, otomatik kontrol ve karşılaştırmanın otomatik testleri var, ancak henüz Zotero içinde denenmedi ([docs/RELEASE.md](docs/RELEASE.md)). |
-| 8, 9                                            | hepsi    | Kurulabilir (Zotero 8 API'leri gerekir) ama **denenmedi**.                                                                                                                                                                                              |
-| 10                                              | Linux    | Eklentinin Zotero'da açıldığı otomatik testle (CI) doğrulandı; başka bir şey denenmedi.                                                                                                                                                                 |
-| 10                                              | Windows  | Kurulabilir ama **denenmedi**. Dosya yolları Zotero'nun platformdan bağımsız API'leriyle kurulur.                                                                                                                                                       |
+| Zotero                                          | Platform | Durum                                                                                                                                                                                                                                                         |
+| ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 10.0.9                                          | macOS    | Geliştirici tarafından kullanıldı: katalog, katalog güncelleme, kılavuz ekleme, sağ tık menüleri. Kılavuz Paneli, otomatik kontrol ve karşılaştırmanın otomatik testleri var, ancak henüz Zotero içinde denenmedi ([docs/RELEASE.tr.md](docs/RELEASE.tr.md)). |
+| 8, 9                                            | hepsi    | Kurulabilir (Zotero 8 API'leri gerekir) ama **denenmedi**.                                                                                                                                                                                                    |
+| 10                                              | Linux    | Eklentinin Zotero'da açıldığı otomatik testle (CI) doğrulandı; başka bir şey denenmedi.                                                                                                                                                                       |
+| 10                                              | Windows  | Kurulabilir ama **denenmedi**. Dosya yolları Zotero'nun platformdan bağımsız API'leriyle kurulur.                                                                                                                                                             |
 | Zotero 11 ve sonrası, denenene kadar kurulamaz. |
 
 ## Kurulum
@@ -112,13 +112,13 @@ Ne gönderilir:
 
 ## Belgeler
 
-- [CHANGELOG.md](CHANGELOG.md): sürüm sürüm değişiklikler.
+- [CHANGELOG.tr.md](CHANGELOG.tr.md): sürüm sürüm değişiklikler.
 - [docs/CATALOG.md](docs/CATALOG.md): kuruluşlar ve kaynaklar.
-- [docs/RELEASE.md](docs/RELEASE.md): test raporu ve yayın kontrol listesi.
+- [docs/RELEASE.tr.md](docs/RELEASE.tr.md): test raporu ve yayın kontrol listesi.
 - [docs/MANUAL-TESTS.md](docs/MANUAL-TESTS.md): elle test listesi.
 - [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md): derleme, geliştirme profili, testler.
 - [AGENTS.md](AGENTS.md): tam spesifikasyon.
-- [TASKS.md](TASKS.md): uygulama durumu.
+- [TASKS.tr.md](TASKS.tr.md): uygulama durumu.
 
 ## Lisans
 

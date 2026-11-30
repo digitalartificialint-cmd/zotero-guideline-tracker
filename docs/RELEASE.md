@@ -1,5 +1,7 @@
 # Release 1.0.0 — test report and checklist
 
+**Türkçe:** [RELEASE.tr.md](RELEASE.tr.md)
+
 **Status: published on 2026-11-30** as [v1.0.0](https://github.com/digitalartificialint-cmd/zotero-guideline-tracker/releases/tag/v1.0.0). The release asset was checked against the local build (same SHA-512), and `update.json` on the `release` tag lists 1.0.0. The manual checks in §7 were not done before publishing; problems found there are fixed in 1.0.x.
 
 ## 1. Automated checks
@@ -157,7 +159,7 @@ Notes:
 
 ## 6. Localization
 
-- English and Turkish.
+- English and Turkish. Documentation has Turkish versions in `.tr.md` files.
 - `locale.test.ts` checks that both have the same 293 messages with the same attributes and variables, and that keys used by the preferences pane and menus exist.
 - It also checks keys that are built at run time (statuses, document kinds, filters…).
 
@@ -171,13 +173,14 @@ Before publishing:
 
 Publishing (GitHub):
 
-1. Create the repository `digitalartificialint-cmd/zotero-guideline-tracker`. `package.json` and `zotero-plugin.config.ts` already point to it.
-2. Commit and push the code. The local repository has only the template's single commit; none of the plugin's work is committed yet. Check that no `.env`, profile path or personal data goes in (`.env` is git-ignored).
-3. Tag `v1.0.0` and push the tag.
+1. Bump the version in `package.json`, write CHANGELOG.md and CHANGELOG.tr.md, commit and push to `main`.
+2. Tag `v<version>` and push the tag.
    - The release workflow (`.github/workflows/release.yml`) builds the XPI and creates the GitHub release.
    - It also writes `update.json` to the fixed `release` tag, which is the `update_url` in the manifest.
-4. Download the XPI from the release and install it in a clean profile (manual test 46).
-5. Check that `https://github.com/digitalartificialint-cmd/zotero-guideline-tracker/releases/download/release/update.json` lists 1.0.0.
+3. Download the XPI from the release and install it in a clean profile (manual test 46).
+4. Check that `https://github.com/digitalartificialint-cmd/zotero-guideline-tracker/releases/download/release/update.json` lists the new version.
+
+The `main` branch is protected: it cannot be deleted or force-pushed, and pull requests cannot be merged until lint, build and test pass. The owner can still push directly.
 
 Fixed after the first publication:
 

@@ -1,5 +1,7 @@
 # Tasks
 
+**Türkçe:** [TASKS.tr.md](TASKS.tr.md)
+
 ## Phase 1 — Plugin Foundation (v0.1.0) — implemented, awaiting manual review in Zotero
 
 - [x] Inspect repository and real template APIs (scaffold 0.9.4, toolkit 6, zotero-types 4.1.3)
@@ -14,14 +16,14 @@
 - [x] Unit tests: DOI normalization, duplicates, removal, invalid items, storage
 - [x] Build and XPI; manual installation steps in README
 - [x] README, docs/PRD.md, docs/ARCHITECTURE.md, docs/ROADMAP.md, TASKS.md, CHANGELOG.md
-- [ ] **Manual run in a GuidelineTrackerDev profile** (see README checklist) — not done yet
-- [ ] Template in-Zotero test (`npm test`) — not run yet; needs `.env`
+- [ ] **Manual run in a GuidelineTrackerDev profile** (docs/MANUAL-TESTS.md) — not done yet
+- [x] Template in-Zotero test (`npm test`) — runs and passes in CI on Linux since 1.0.0
 
-### Open decisions
+### Decisions (closed in 1.0.0)
 
-- Permanent add-on ID (replace `guideline-tracker@example.org`) and update URL.
-- Release license (template is AGPL-3.0-or-later).
-- `strict_max_version` is the template default `11.*`; only Zotero 8 is targeted and nothing has been verified at runtime yet.
+- Add-on ID: `guideline-tracker@example.org` is permanent (it cannot change after publishing); update URL: GitHub releases.
+- License: AGPL-3.0-or-later (the template is AGPL).
+- `strict_max_version` 10.* (8.0–10.x); Zotero 11 stays closed until tested.
 
 ## Phase 2 — Catalog Data + PubMed/Crossref Discovery (v0.2.0) — implemented, awaiting manual review in Zotero
 
@@ -34,7 +36,7 @@
 - [x] Schema 2 + migration from schema 1
 - [x] Minimal trigger: Tools → Update Guideline Catalog (no catalog browser yet)
 - [x] Live check of all 27 configured organizations (2026-11-30): all complete, 2,599 records, 1,540 classified as guidelines
-- [ ] Manual run inside Zotero (Phase 1 and Phase 2) — not done yet
+- [x] Run inside Zotero — the user ran the catalog update in Zotero
 - [x] Remaining INT organizations on PubMed — done in 0.4.0 except ERA (ambiguous acronym), NICE, WHO, CDC, NCCN
 
 ### Known limitations
@@ -53,8 +55,8 @@
 - [x] Unit tests for the view model
 - [x] Collection filing (0.3.1): Kılavuzlar/Branş/Kuruluş, root only, or none; existing items can be filed too
 - [ ] Group libraries — not supported yet (My Library only)
-- [ ] "Superseded" marking between versions — needs family grouping (Phase 5)
-- [ ] Manual run inside Zotero — the window and import have not been run in Zotero yet
+- [x] "Superseded" marking between versions — done in Phase 5 with family grouping
+- [x] Run inside Zotero — the user used the catalog window and import in Zotero 10.0.9
 
 ## Phase 4 — Official Site Providers (v0.4.0) — implemented, awaiting manual review in Zotero
 
@@ -65,7 +67,7 @@
 - [x] 24 more INT organizations on PubMed
 - [x] `url:` documents, schema 3, import as "report" + permitted PDF, URL-based in-library detection
 - [x] Saved-page fixtures and tests (103 unit tests)
-- [ ] Manual run inside Zotero (import of a report item with PDF has not been run in Zotero)
+- [ ] Run inside Zotero — importing a report item with PDF not yet tried (Turkish guidelines were seen in the catalog)
 - [ ] Still link-only (no static list, JavaScript-rendered, robots-blocked or licence-restricted): NICE (syndication licence), WHO, CDC, NCCN, ERA; TİHUD (list comes from /api/, which robots.txt disallows), Türk Nöroloji D. (guideline pages need a member login), KLİMİK (no guideline list; news posts only), TTOD, TRD (no guideline page), AID, Akademik/Türk Geriatri (mostly patient brochures), TÜSAD (no guideline list), TARD (Akademi search page, dynamic), Sağlık Bakanlığı (partly covered through HİDER). Their journals are hardly in PubMed (checked 2026-11-30). TEMD and THBH added in 0.5.1.
 
 ### Known limitations
@@ -153,6 +155,10 @@
 - Grade detection is pattern-based; unusual grading notations are missed (shown as plain text).
 - Printed page labels are found only when the page number stands alone or at the edge of a running header.
 
+## Phase 9 — Local AI — dropped
+
+Not implemented, by the user's decision (2026-11-30); the plugin connects to no AI service.
+
 ## Phase 10 — Public Release (v1.0.0)
 
 - [x] Multi-organization check: live run of all 70 automatic sources (2026-11-30): 70/70 complete, 4,858 documents, 3,177 guidelines (docs/RELEASE.md §2)
@@ -160,13 +166,14 @@
 - [x] Compatibility: manifest 8.0–10.*; verified only on Zotero 10.0.9 macOS; no unverified claims (README, docs/RELEASE.md §4)
 - [x] Localization: en-US/tr-TR parity test incl. run-time keys (tests/unit/locale.test.ts)
 - [x] Accessibility: keyboard access for all clickable elements, focus kept across re-renders, focus ring, ARIA names/pressed/current, non-colour stale marker, reduced motion
-- [x] Documentation: README (en) + README.tr.md, docs/DEVELOPMENT.md, docs/MANUAL-TESTS.md (1–48), docs/RELEASE.md
+- [x] Documentation: README (en) + README.tr.md, docs/DEVELOPMENT.md, docs/MANUAL-TESTS.md (1–48), docs/RELEASE.md; Turkish `.tr.md` versions of all English documents
 - [x] License: AGPL-3.0-or-later kept (template is AGPL); LICENSE.txt and THIRD-PARTY-NOTICES.txt in the XPI; test (tests/unit/license.test.ts)
 - [x] XPI distribution prepared: GitHub release update.json/XPI URLs, CI runs unit tests
 - [ ] Manual tests in Zotero (dashboard, scheduler, comparison, keyboard, install/upgrade/uninstall) — docs/RELEASE.md §7
-- [ ] Windows/Linux and Zotero 8/9 runs
+- [ ] Windows and Zotero 8/9 runs (Linux: CI start-up test only)
 - [x] Published 2026-11-30: GitHub release v1.0.0 (XPI + update.json on the `release` tag); CI green (lint, type check, unit tests, build, Zotero start-up test on Linux)
+- [x] `main` branch protected: no deletion or force push; pull requests need lint/build/test to pass
 
 ## Next
 
-All phases are implemented (Phase 9 dropped). Remaining: the manual checks and publishing in docs/RELEASE.md §7; fixes go out as 1.0.x.
+All phases are implemented (Phase 9 dropped). Remaining: the manual checks in docs/RELEASE.md §7; fixes go out as 1.0.x.

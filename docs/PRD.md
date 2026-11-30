@@ -1,5 +1,7 @@
 # Product requirements
 
+**Türkçe:** [PRD.tr.md](PRD.tr.md)
+
 Source of truth: [AGENTS.md](../AGENTS.md) §1, §4, §5, §15.
 
 ## Phase 1 scope (v0.1.0)

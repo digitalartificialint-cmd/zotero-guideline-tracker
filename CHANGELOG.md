@@ -1,5 +1,7 @@
 # Changelog
 
+**Türkçe:** [CHANGELOG.tr.md](CHANGELOG.tr.md)
+
 ## 1.0.0 — 2026-11-30
 
 First public release (Phase 10), published on GitHub on 2026-11-30.
@@ -11,6 +13,7 @@ First public release (Phase 10), published on GitHub on 2026-11-30.
 - Distribution: update manifest and XPI links point to GitHub releases (`digitalartificialint-cmd/zotero-guideline-tracker`); CI also runs the type check and unit tests.
 - License: the XPI now contains LICENSE.txt (AGPL-3.0-or-later) and THIRD-PARTY-NOTICES.txt (zotero-plugin-toolkit, MIT).
 - Documentation: README rewritten as a user guide in English (README.md) and Turkish (README.tr.md): features, compatibility, install, network and privacy, copyright, data and uninstall, limitations. Development notes and the manual test list moved to docs/DEVELOPMENT.md and docs/MANUAL-TESTS.md (new keyboard and release checks 42–48). docs/RELEASE.md: test report (live check of all 70 sources, §15 test matrix, compatibility) and release checklist.
+- Turkish versions (`.tr.md`) of every English document: CHANGELOG, TASKS, RELEASE, ARCHITECTURE, PRD, ROADMAP.
 - Tests: localization parity (en-US/tr-TR messages, attributes, variables, run-time keys) and license/release metadata checks. 195 unit tests.
 - Phase 9 (local AI) was dropped; the plugin has no AI component.
 - README: "Telif ve kullanım" section — PDFs are for personal use; redistribution may infringe copyright; site terms of use are not checked automatically.

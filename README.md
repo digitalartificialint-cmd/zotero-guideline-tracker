@@ -1,6 +1,6 @@
 # Guideline Tracker for Zotero
 
-**Türkçe:** [README.tr.md](README.tr.md)
+**Türkçe:** [README.tr.md](README.tr.md) — all documents also have Turkish versions (`.tr.md`).
 
 A Zotero plugin for clinicians and researchers. It finds clinical practice guidelines, tracks new editions of the ones in your library, keeps old editions, and shows where two editions of a guideline differ.
 
