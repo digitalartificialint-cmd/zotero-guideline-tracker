@@ -13,4 +13,4 @@ Full phase definitions: [AGENTS.md](../AGENTS.md) §14. Catalog scope: [CATALOG.
 | 7 Scheduler                                        | 0.7.0   | Implemented, not run in Zotero yet      |
 | 8 Archive & Comparison                             | 0.8.0   | Implemented, not run in Zotero yet      |
 | 9 Local AI                                         | —       | Dropped (user decision)                 |
-| 10 Public Release                                  | 1.0.0   | Built, not published (docs/RELEASE.md)  |
+| 10 Public Release                                  | 1.0.0   | Published 2026-11-30 (GitHub v1.0.0)    |

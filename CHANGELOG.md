@@ -2,7 +2,7 @@
 
 ## 1.0.0 — 2026-11-30
 
-First public release candidate (Phase 10). Not yet published; see docs/RELEASE.md.
+First public release (Phase 10), published on GitHub on 2026-11-30.
 
 - Keyboard: everything clickable in the catalog, dashboard and comparison windows can be reached with Tab and used with Enter/Space (specialty list, organization chips, dashboard tiles and rows, links, filters). Dashboard rows: ↑/↓ move the selection, Enter on the selected row shows the item in Zotero. Focus stays on the same element after the window redraws. Visible focus ring.
 - Screen readers: search boxes, drop-downs and row checkboxes have names; toggle buttons report whether they are pressed; the selected dashboard row is marked.

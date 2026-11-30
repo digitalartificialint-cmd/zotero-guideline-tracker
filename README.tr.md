@@ -40,13 +40,13 @@ Sürüm 1.0.0 · Arayüz Türkçe ve İngilizce · Lisans AGPL-3.0-or-later
 
 ## Uyumluluk
 
-| Zotero | Platform       | Durum                                                                                                                                                                                                                                                   |
-| ------ | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 10.0.9 | macOS          | Geliştirici tarafından kullanıldı: katalog, katalog güncelleme, kılavuz ekleme, sağ tık menüleri. Kılavuz Paneli, otomatik kontrol ve karşılaştırmanın otomatik testleri var, ancak henüz Zotero içinde denenmedi ([docs/RELEASE.md](docs/RELEASE.md)). |
-| 8, 9   | hepsi          | Kurulabilir (Zotero 8 API'leri gerekir) ama **denenmedi**.                                                                                                                                                                                              |
-| 10     | Windows, Linux | Kurulabilir ama **denenmedi**. Dosya yolları Zotero'nun platformdan bağımsız API'leriyle kurulur.                                                                                                                                                       |
-
-Zotero 11 ve sonrası, denenene kadar kurulamaz.
+| Zotero                                          | Platform | Durum                                                                                                                                                                                                                                                   |
+| ----------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 10.0.9                                          | macOS    | Geliştirici tarafından kullanıldı: katalog, katalog güncelleme, kılavuz ekleme, sağ tık menüleri. Kılavuz Paneli, otomatik kontrol ve karşılaştırmanın otomatik testleri var, ancak henüz Zotero içinde denenmedi ([docs/RELEASE.md](docs/RELEASE.md)). |
+| 8, 9                                            | hepsi    | Kurulabilir (Zotero 8 API'leri gerekir) ama **denenmedi**.                                                                                                                                                                                              |
+| 10                                              | Linux    | Eklentinin Zotero'da açıldığı otomatik testle (CI) doğrulandı; başka bir şey denenmedi.                                                                                                                                                                 |
+| 10                                              | Windows  | Kurulabilir ama **denenmedi**. Dosya yolları Zotero'nun platformdan bağımsız API'leriyle kurulur.                                                                                                                                                       |
+| Zotero 11 ve sonrası, denenene kadar kurulamaz. |
 
 ## Kurulum
 

@@ -40,13 +40,13 @@ Version 1.0.0 · Interface in English and Turkish · License AGPL-3.0-or-later
 
 ## Compatibility
 
-| Zotero | Platform       | Status                                                                                                                                                                                                                            |
-| ------ | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 10.0.9 | macOS          | Used by the author: catalog, catalog update, adding guidelines, item menus. The dashboard, automatic checks and comparison have automated tests but have not yet been run inside Zotero (see [docs/RELEASE.md](docs/RELEASE.md)). |
-| 8, 9   | any            | Installable (the plugin needs Zotero 8 APIs) but **not tested**.                                                                                                                                                                  |
-| 10     | Windows, Linux | Installable but **not tested**. File paths use Zotero's cross-platform APIs.                                                                                                                                                      |
-
-Zotero 11 and later are not allowed until they have been tested.
+| Zotero                                                           | Platform | Status                                                                                                                                                                                                                            |
+| ---------------------------------------------------------------- | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 10.0.9                                                           | macOS    | Used by the author: catalog, catalog update, adding guidelines, item menus. The dashboard, automatic checks and comparison have automated tests but have not yet been run inside Zotero (see [docs/RELEASE.md](docs/RELEASE.md)). |
+| 8, 9                                                             | any      | Installable (the plugin needs Zotero 8 APIs) but **not tested**.                                                                                                                                                                  |
+| 10                                                               | Linux    | The plugin starts in Zotero in CI (automated start-up test); nothing else tested.                                                                                                                                                 |
+| 10                                                               | Windows  | Installable but **not tested**. File paths use Zotero's cross-platform APIs.                                                                                                                                                      |
+| Zotero 11 and later are not allowed until they have been tested. |
 
 ## Install
 

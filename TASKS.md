@@ -165,7 +165,7 @@
 - [x] XPI distribution prepared: GitHub release update.json/XPI URLs, CI runs unit tests
 - [ ] Manual tests in Zotero (dashboard, scheduler, comparison, keyboard, install/upgrade/uninstall) — docs/RELEASE.md §7
 - [ ] Windows/Linux and Zotero 8/9 runs
-- [ ] Publish: create the GitHub repository, commit, tag v1.0.0 (user's decision)
+- [x] Published 2026-11-30: GitHub release v1.0.0 (XPI + update.json on the `release` tag); CI green (lint, type check, unit tests, build, Zotero start-up test on Linux)
 
 ## Next
 
