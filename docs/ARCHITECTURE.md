@@ -4,6 +4,8 @@
 
 Target design: [AGENTS.md](../AGENTS.md) §6. Written for v0.3.0; later modules (`src/compare/`, `src/core/matcher.ts`, `src/core/schedule.ts`, `src/services/scheduler*.ts`, `src/ui/dashboard*.ts`) are described in [TASKS.md](../TASKS.md).
 
+> Since 1.1.0 the template lifecycle (`index.ts`, `addon.ts`, `hooks.ts`, `utils/`) is replaced by `src/main.ts`, `src/lifecycle.ts` and `src/platform/`.
+
 ```text
 src/
   index.ts, addon.ts, hooks.ts     template lifecycle; hooks only dispatch

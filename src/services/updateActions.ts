@@ -11,8 +11,8 @@ import type {
   TrackingStatus,
   UpdateCandidate,
 } from "../core/models.ts";
-import { getString } from "../utils/locale";
-import { getPref } from "../utils/prefs";
+import { getString } from "../platform/l10n.ts";
+import { getPref } from "../platform/prefs.ts";
 import { LibraryIndex } from "../zotero/libraryIndex.ts";
 import {
   ZGT_TAGS,
@@ -34,6 +34,7 @@ import {
   trackedVersionId,
 } from "./updateService.ts";
 import type { UpdateCheckSummary } from "./updateService.ts";
+import { log, openPopup } from "../platform/plugin.ts";
 
 let service: UpdateService | undefined;
 let signal: { cancelled: boolean } | undefined;
@@ -49,7 +50,7 @@ function emit(): void {
     try {
       cb();
     } catch (e) {
-      ztoolkit.log("updates listener failed", e);
+      log("updates listener failed", e);
     }
   }
 }
@@ -93,7 +94,7 @@ async function syncStatusTag(
   try {
     await setStatusTag(item, STATUS_TAG[status]);
   } catch (e) {
-    ztoolkit.log("status tag failed", t.itemKey, e);
+    log("status tag failed", t.itemKey, e);
   }
 }
 
@@ -105,7 +106,7 @@ function getService(): UpdateService | undefined {
     catalog: CATALOG,
     discovery: getDiscoveryService(),
     crossref: getClients().crossref,
-    log: (m, e) => ztoolkit.log(m, e instanceof Error ? e.message : e),
+    log: (m, e) => log(m, e instanceof Error ? e.message : e),
   });
   return service;
 }
@@ -160,7 +161,7 @@ export async function runUpdateCheck(
   }
   const popup = opts.quiet
     ? SILENT_POPUP
-    : new ztoolkit.ProgressWindow(addon.data.config.addonName, {
+    : openPopup({
         closeOnClick: false,
         closeTime: -1,
       })
@@ -332,12 +333,12 @@ export async function acceptCandidate(
       await addPluginTag(newItem, ZGT_TAGS.tracked);
     }
   } catch (e) {
-    ztoolkit.log("track accepted item failed", e);
+    log("track accepted item failed", e);
   }
   try {
     await relateItems(oldItem, newItem);
   } catch (e) {
-    ztoolkit.log("relate items failed", e);
+    log("relate items failed", e);
   }
 
   const kindTag =

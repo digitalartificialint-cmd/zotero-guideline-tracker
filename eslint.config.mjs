@@ -1,16 +1,5 @@
-// @ts-check Let TS check this config file
+// @ts-check
+// Lint rules: the shared Zotero plugin configuration, unchanged.
+import zoteroPluginRules from "@zotero-plugin/eslint-config";
 
-import zotero from "@zotero-plugin/eslint-config";
-
-export default zotero({
-  overrides: [
-    {
-      files: ["**/*.ts"],
-      rules: {
-        // We disable this rule here because the template
-        // contains some unused examples and variables
-        "@typescript-eslint/no-unused-vars": "off",
-      },
-    },
-  ],
-});
+export default zoteroPluginRules();

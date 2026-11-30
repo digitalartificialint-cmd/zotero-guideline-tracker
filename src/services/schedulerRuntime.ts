@@ -7,8 +7,8 @@ import { CATALOG } from "../catalog/catalogData.ts";
 import { configuredOrganizations } from "../catalog/catalog.ts";
 import type { DiscoveredDocument } from "../core/models.ts";
 import { normalizeInterval } from "../core/schedule.ts";
-import { getString } from "../utils/locale";
-import { getPref } from "../utils/prefs";
+import { getString } from "../platform/l10n.ts";
+import { getPref } from "../platform/prefs.ts";
 import {
   cancelCatalogUpdate,
   getCatalogRepository,
@@ -27,6 +27,7 @@ import {
   isUpdateCheckRunning,
   runUpdateCheck,
 } from "./updateActions.ts";
+import { log, openPopup } from "../platform/plugin.ts";
 
 const MAX_LINES = 3;
 let scheduler: Scheduler | undefined;
@@ -40,7 +41,7 @@ function short(s: string, n = 90): string {
 }
 
 function show(title: string, lines: string[], type: "default" | "fail") {
-  const w = new ztoolkit.ProgressWindow(addon.data.config.addonName, {
+  const w = openPopup({
     closeOnClick: true,
     closeTime: -1,
   }).createLine({ text: title, type: type === "fail" ? "fail" : "success" });
@@ -116,7 +117,7 @@ function showNotice(n: Notice): void {
       );
     }
   } catch (e) {
-    ztoolkit.log("scheduler notice failed", e);
+    log("scheduler notice failed", e);
   }
 }
 
@@ -152,7 +153,7 @@ function build(): Scheduler {
       cancelPdfDownload();
     },
     notify: showNotice,
-    log: (m, e) => ztoolkit.log(m, e instanceof Error ? e.message : e),
+    log: (m, e) => log(m, e instanceof Error ? e.message : e),
   });
 }
 

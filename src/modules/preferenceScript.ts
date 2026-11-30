@@ -1,6 +1,6 @@
-import { config } from "../../package.json";
-import { getPref, setPref } from "../utils/prefs";
+import { getPref, setPref } from "../platform/prefs.ts";
 import { schedulerStatusText } from "../services/schedulerRuntime.ts";
+import { PLUGIN } from "../platform/plugin.ts";
 
 export const ALLOWED_INTERVALS = [6, 12, 24, 168] as const;
 
@@ -10,7 +10,7 @@ export const ALLOWED_INTERVALS = [6, 12, 24, 168] as const;
  */
 export function registerPrefsScripts(win: Window): void {
   const status = win.document.getElementById(
-    `zotero-prefpane-${config.addonRef}-schedulerStatus`,
+    `zotero-prefpane-${PLUGIN.ref}-schedulerStatus`,
   );
   const refreshStatus = () => {
     if (status) status.textContent = schedulerStatusText();
@@ -18,10 +18,10 @@ export function registerPrefsScripts(win: Window): void {
   refreshStatus();
   for (const id of ["trackingEnabled", "autoCheckEnabled"])
     win.document
-      .getElementById(`zotero-prefpane-${config.addonRef}-${id}`)
+      .getElementById(`zotero-prefpane-${PLUGIN.ref}-${id}`)
       ?.addEventListener("command", () => win.setTimeout(refreshStatus, 200));
   const list = win.document.getElementById(
-    `zotero-prefpane-${config.addonRef}-checkIntervalHours`,
+    `zotero-prefpane-${PLUGIN.ref}-checkIntervalHours`,
   ) as (XUL.MenuList & { value: string }) | null;
   if (!list) return;
   const current = Number(getPref("checkIntervalHours"));

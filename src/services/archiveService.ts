@@ -4,14 +4,15 @@
  * collection. Items are never removed from other collections, changed or
  * deleted; every action needs the user's confirmation.
  */
-import { getString } from "../utils/locale";
-import { getPref } from "../utils/prefs";
+import { getString } from "../platform/l10n.ts";
+import { getPref } from "../platform/prefs.ts";
 import {
   CollectionResolver,
   addItemToCollection,
 } from "../zotero/collectionManager.ts";
 import { canEditItem, relateItems } from "../zotero/itemManager.ts";
 import { notify } from "./notificationService.ts";
+import { log } from "../platform/plugin.ts";
 
 function isTurkish(): boolean {
   return String(Zotero.locale ?? "").startsWith("tr");
@@ -72,7 +73,7 @@ export async function linkFamily(
     try {
       if (await relateItems(list[i], list[i + 1])) links++;
     } catch (e) {
-      ztoolkit.log("relate failed", list[i].key, e);
+      log("relate failed", list[i].key, e);
     }
   }
   notify(getString("archive-linked", { args: { count: links } }), "success");
@@ -117,7 +118,7 @@ export async function archiveItems(
       if (await addItemToCollection(item.id, col)) added++;
     } catch (e) {
       skipped++;
-      ztoolkit.log("archive failed", item.key, e);
+      log("archive failed", item.key, e);
     }
   }
   notify(

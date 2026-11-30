@@ -4,6 +4,8 @@
 
 Hedef tasarım: [AGENTS.md](../AGENTS.md) §6. Bu belge v0.3.0'da yazıldı. Sonraki fazların modülleri `src/compare/`, `src/core/matcher.ts`, `src/core/schedule.ts`, `src/services/scheduler*.ts` ve `src/ui/dashboard*.ts`; [TASKS.tr.md](../TASKS.tr.md)'de anlatılıyor.
 
+> 1.1.0'dan beri şablon yaşam döngüsünün (`index.ts`, `addon.ts`, `hooks.ts`, `utils/`) yerini `src/main.ts`, `src/lifecycle.ts` ve `src/platform/` aldı.
+
 ```text
 src/
   index.ts, addon.ts, hooks.ts     şablon yaşam döngüsü; hooks yalnızca yönlendirir

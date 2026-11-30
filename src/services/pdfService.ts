@@ -3,7 +3,7 @@
  * full-text PDFs" for all tracked guidelines or for selected items.
  */
 import type { DiscoveredDocument } from "../core/models.ts";
-import { getString } from "../utils/locale";
+import { getString } from "../platform/l10n.ts";
 import { attachFullTextPdf, hasPdf } from "../zotero/pdfManager.ts";
 import type { PdfDeps, PdfResult } from "../zotero/pdfManager.ts";
 import { getClients } from "./clients.ts";
@@ -11,6 +11,7 @@ import { getCatalogRepository } from "./catalogService.ts";
 import { findCatalogDocument } from "./updateService.ts";
 import { buildTrackedItem } from "../core/itemMetadata.ts";
 import { notify } from "./notificationService.ts";
+import { log, openPopup } from "../platform/plugin.ts";
 
 export function pdfDeps(): PdfDeps {
   const c = getClients();
@@ -103,7 +104,7 @@ export async function downloadMissingPdfs(
   running = signal;
   const popup = opts.quiet
     ? SILENT_POPUP
-    : new ztoolkit.ProgressWindow(addon.data.config.addonName, {
+    : openPopup({
         closeOnClick: false,
         closeTime: -1,
       })
@@ -143,7 +144,7 @@ export async function downloadMissingPdfs(
       } else if (r.status === "exists") summary.existing++;
       else if (r.status === "failed") {
         summary.failed++;
-        ztoolkit.log("PDF failed", item.key, r.error);
+        log("PDF failed", item.key, r.error);
       } else summary.notFound++;
     }
   } finally {

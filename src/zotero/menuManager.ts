@@ -1,4 +1,4 @@
-import { getLocaleID } from "../utils/locale";
+import { l10nId } from "../platform/l10n.ts";
 import {
   isItemTracked,
   isTrackingEnabled,
@@ -13,7 +13,7 @@ import {
   compareItems,
   isComparisonRunning,
 } from "../services/comparisonService.ts";
-import { getString } from "../utils/locale";
+import { getString } from "../platform/l10n.ts";
 import {
   cancelUpdateCheck,
   isUpdateCheckRunning,
@@ -29,6 +29,7 @@ import {
   isCatalogUpdateRunning,
   runCatalogUpdate,
 } from "../services/catalogService.ts";
+import { PLUGIN, contentURL, log } from "../platform/plugin.ts";
 
 const registered: string[] = [];
 
@@ -90,17 +91,17 @@ async function compareFromMenu(items?: Zotero.Item[]): Promise<void> {
 }
 
 export function registerItemMenu(): void {
-  const icon = `chrome://${addon.data.config.addonRef}/content/icons/favicon@0.5x.png`;
+  const icon = contentURL("icons/icon48.png");
   const id = Zotero.MenuManager.registerMenu({
-    menuID: `${addon.data.config.addonRef}-item-menu`,
-    pluginID: addon.data.config.addonID,
+    menuID: `${PLUGIN.ref}-item-menu`,
+    pluginID: PLUGIN.id,
     target: "main/library/item",
     // No separators here: Zotero 8 refuses top-level separators for this
     // target (it adds its own before plugin menus) and drops the whole menu.
     menus: [
       {
         menuType: "menuitem",
-        l10nID: getLocaleID("menu-track"),
+        l10nID: l10nId("menu-track"),
         icon,
         onShowing: (_e, ctx) => {
           const item = singleRegularItem(ctx.items);
@@ -111,7 +112,7 @@ export function registerItemMenu(): void {
       },
       {
         menuType: "menuitem",
-        l10nID: getLocaleID("menu-untrack"),
+        l10nID: l10nId("menu-untrack"),
         icon,
         onShowing: (_e, ctx) => {
           const item = singleRegularItem(ctx.items);
@@ -125,7 +126,7 @@ export function registerItemMenu(): void {
       },
       {
         menuType: "menuitem",
-        l10nID: getLocaleID("menu-check-updates"),
+        l10nID: l10nId("menu-check-updates"),
         icon,
         onShowing: (_e, ctx) => {
           const item = singleRegularItem(ctx.items);
@@ -141,7 +142,7 @@ export function registerItemMenu(): void {
       },
       {
         menuType: "menuitem",
-        l10nID: getLocaleID("menu-version-history"),
+        l10nID: l10nId("menu-version-history"),
         icon,
         onShowing: (_e, ctx) => {
           const item = singleRegularItem(ctx.items);
@@ -154,7 +155,7 @@ export function registerItemMenu(): void {
       },
       {
         menuType: "menuitem",
-        l10nID: getLocaleID("menu-open-official"),
+        l10nID: l10nId("menu-open-official"),
         icon,
         onShowing: (_e, ctx) => {
           const item = singleRegularItem(ctx.items);
@@ -167,7 +168,7 @@ export function registerItemMenu(): void {
       },
       {
         menuType: "menuitem",
-        l10nID: getLocaleID("menu-compare"),
+        l10nID: l10nId("menu-compare"),
         icon,
         onShowing: (_e, ctx) => {
           ctx.setVisible(!!compareTargets(ctx.items));
@@ -177,7 +178,7 @@ export function registerItemMenu(): void {
       },
       {
         menuType: "menuitem",
-        l10nID: getLocaleID("menu-download-pdf"),
+        l10nID: l10nId("menu-download-pdf"),
         icon,
         onShowing: (_e, ctx) => {
           ctx.setVisible(regularItems(ctx.items).length > 0);
@@ -189,65 +190,65 @@ export function registerItemMenu(): void {
     ],
   });
   if (id) registered.push(id);
-  else ztoolkit.log("item menu registration was refused by Zotero");
+  else log("item menu registration was refused by Zotero");
 }
 
 export function registerToolsMenu(): void {
   const id = Zotero.MenuManager.registerMenu({
-    menuID: `${addon.data.config.addonRef}-tools-menu`,
-    pluginID: addon.data.config.addonID,
+    menuID: `${PLUGIN.ref}-tools-menu`,
+    pluginID: PLUGIN.id,
     target: "main/menubar/tools",
     menus: [
       {
         menuType: "menuitem",
-        l10nID: getLocaleID("menu-catalog-open"),
+        l10nID: l10nId("menu-catalog-open"),
         onCommand: () => void openCatalogWindow(),
       },
       {
         menuType: "menuitem",
-        l10nID: getLocaleID("menu-updates-open"),
+        l10nID: l10nId("menu-updates-open"),
         onCommand: () => void openDashboard(),
       },
       {
         menuType: "menuitem",
-        l10nID: getLocaleID("menu-updates-check"),
+        l10nID: l10nId("menu-updates-check"),
         onShowing: (_e, ctx) => ctx.setVisible(!isUpdateCheckRunning()),
         onCommand: () => void runUpdateCheck(),
       },
       {
         menuType: "menuitem",
-        l10nID: getLocaleID("menu-updates-cancel"),
+        l10nID: l10nId("menu-updates-cancel"),
         onShowing: (_e, ctx) => ctx.setVisible(isUpdateCheckRunning()),
         onCommand: () => cancelUpdateCheck(),
       },
       {
         menuType: "menuitem",
-        l10nID: getLocaleID("menu-pdfs-download"),
+        l10nID: l10nId("menu-pdfs-download"),
         onShowing: (_e, ctx) => ctx.setVisible(!isPdfDownloadRunning()),
         onCommand: () => void downloadMissingPdfs(),
       },
       {
         menuType: "menuitem",
-        l10nID: getLocaleID("menu-pdfs-cancel"),
+        l10nID: l10nId("menu-pdfs-cancel"),
         onShowing: (_e, ctx) => ctx.setVisible(isPdfDownloadRunning()),
         onCommand: () => cancelPdfDownload(),
       },
       {
         menuType: "menuitem",
-        l10nID: getLocaleID("menu-catalog-update"),
+        l10nID: l10nId("menu-catalog-update"),
         onShowing: (_e, ctx) => ctx.setEnabled(!isCatalogUpdateRunning()),
         onCommand: () => void runCatalogUpdate(),
       },
       {
         menuType: "menuitem",
-        l10nID: getLocaleID("menu-catalog-cancel"),
+        l10nID: l10nId("menu-catalog-cancel"),
         onShowing: (_e, ctx) => ctx.setVisible(isCatalogUpdateRunning()),
         onCommand: () => cancelCatalogUpdate(),
       },
     ],
   });
   if (id) registered.push(id);
-  else ztoolkit.log("tools menu registration was refused by Zotero");
+  else log("tools menu registration was refused by Zotero");
 }
 
 export function unregisterMenus(): void {
@@ -256,7 +257,7 @@ export function unregisterMenus(): void {
     try {
       Zotero.MenuManager.unregisterMenu(id);
     } catch (e) {
-      ztoolkit.log("unregisterMenu failed", id, e);
+      log("unregisterMenu failed", id, e);
     }
   }
 }

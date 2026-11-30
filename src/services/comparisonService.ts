@@ -14,7 +14,7 @@ import type {
   ReviewStatus,
 } from "../compare/types.ts";
 import { buildTrackedItem } from "../core/itemMetadata.ts";
-import { getString } from "../utils/locale";
+import { getString } from "../platform/l10n.ts";
 import { getCatalogRepository } from "./catalogService.ts";
 import { notify } from "./notificationService.ts";
 import {
@@ -22,6 +22,7 @@ import {
   inferOrganizations,
   trackedVersionId,
 } from "./updateService.ts";
+import { openPopup } from "../platform/plugin.ts";
 
 let running = false;
 
@@ -221,7 +222,7 @@ export async function compareItems(
   const [older, newer] =
     sortKey(x) && sortKey(y) && sortKey(x) > sortKey(y) ? [y, x] : [x, y];
   running = true;
-  const popup = new ztoolkit.ProgressWindow(addon.data.config.addonName, {
+  const popup = openPopup({
     closeOnClick: true,
     closeTime: -1,
   })

@@ -2,6 +2,8 @@
 
 **Türkçe:** [RELEASE.tr.md](RELEASE.tr.md)
 
+**License:** from 1.1.0 PolyForm Noncommercial 1.0.0 (1.0.0: AGPL-3.0-or-later).
+
 **Status: published on 2026-11-30** as [v1.0.0](https://github.com/digitalartificialint-cmd/zotero-guideline-tracker/releases/tag/v1.0.0). The release asset was checked against the local build (same SHA-512), and `update.json` on the `release` tag lists 1.0.0. The manual checks in §7 were not done before publishing; problems found there are fixed in 1.0.x.
 
 ## 1. Automated checks
@@ -27,7 +29,7 @@ What the unit tests cover:
 
 They do not run Zotero.
 
-The CI workflow (`.github/workflows/ci.yml`) runs lint, type check, unit tests, build and the template's Zotero start-up test on every push.
+The CI workflow (`.github/workflows/ci.yml`) runs lint, type check, unit tests, build and a Zotero start-up test (`test/startup.test.ts`) on every push.
 
 ## 2. Live source check
 
@@ -141,7 +143,7 @@ Notes:
 | 10.0.9 | macOS    | Used by the author with 0.2–0.8.2: catalog window, catalog update, adding guidelines, item menus, the drop-down fix in 0.8.2. |
 | 10.0.9 | macOS    | **Not yet run:** dashboard (0.6), automatic checks (0.7), comparison and archive (0.8), keyboard changes (1.0).               |
 | 8, 9   | any      | Allowed by the manifest (`strict_min_version` 8.0), not tested.                                                               |
-| 10     | Linux    | CI only: the template's start-up test installs the plugin in Zotero and passes. Nothing else was run.                         |
+| 10     | Linux    | CI only: the start-up test installs the plugin in Zotero and passes. Nothing else was run.                                    |
 | 10     | Windows  | Not tested. Storage uses `PathUtils`/`IOUtils`; no hard-coded paths.                                                          |
 | 11+    | any      | Not allowed (`strict_max_version` 10.*) until tested.                                                                         |
 

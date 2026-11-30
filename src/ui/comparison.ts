@@ -25,8 +25,8 @@ import {
   updateReview,
 } from "../services/comparisonService.ts";
 import { notify } from "../services/notificationService.ts";
-import { getString } from "../utils/locale";
-import { isWindowAlive } from "../utils/window";
+import { getString } from "../platform/l10n.ts";
+import { isWindowAlive } from "../platform/windows.ts";
 import {
   button,
   currentFocusKey,
@@ -36,6 +36,7 @@ import {
   restoreFocus,
   searchBox,
 } from "./dom.ts";
+import { PLUGIN, chooseSavePath } from "../platform/plugin.ts";
 
 type Filter =
   "notable" | "recommendations" | "changed" | "only-b" | "only-a" | "all";
@@ -68,8 +69,8 @@ export async function openComparison(r: ComparisonResult): Promise<void> {
     return;
   }
   const w = Zotero.getMainWindow().openDialog(
-    `chrome://${addon.data.config.addonRef}/content/comparison.xhtml`,
-    `${addon.data.config.addonRef}-comparison`,
+    `chrome://${PLUGIN.ref}/content/comparison.xhtml`,
+    `${PLUGIN.ref}-comparison`,
     "chrome,dialog=no,resizable,centerscreen,width=1180,height=860",
   ) as Window | null;
   if (!w) return;
@@ -484,13 +485,12 @@ async function exportAs(kind: "md" | "json"): Promise<void> {
   if (!result) return;
   const r = result;
   const name = `${safeName(r.b.ref.title)} - ${getString("cmp-file-suffix")}.${kind}`;
-  const path = await new ztoolkit.FilePicker(
+  const path = await chooseSavePath(
     getString(kind === "md" ? "cmp-export-md" : "cmp-export-json"),
-    "save",
     kind === "md" ? [["Markdown", "*.md"]] : [["JSON", "*.json"]],
     name,
     win,
-  ).open();
+  );
   if (!path) return;
   try {
     const text =

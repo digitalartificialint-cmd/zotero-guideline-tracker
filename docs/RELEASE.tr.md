@@ -2,7 +2,9 @@
 
 **English:** [RELEASE.md](RELEASE.md)
 
-**Durum:** 2026-11-30'da [v1.0.0](https://github.com/digitalartificialint-cmd/zotero-guideline-tracker/releases/tag/v1.0.0) olarak yayımlandı.
+**Lisans:** 1.1.0'dan itibaren PolyForm Noncommercial 1.0.0 (1.0.0: AGPL-3.0-or-later).
+
+**Durum:** 1.0.0, 2026-11-30'da [v1.0.0](https://github.com/digitalartificialint-cmd/zotero-guideline-tracker/releases/tag/v1.0.0) olarak yayımlandı.
 
 - Sürümdeki XPI yerel derlemeyle karşılaştırıldı (aynı SHA-512).
 - `release` etiketindeki `update.json` 1.0.0'ı gösteriyor.
@@ -31,7 +33,7 @@ Birim testlerinin kapsadıkları:
 
 Bu testler Zotero'yu çalıştırmaz.
 
-GitHub'daki CI iş akışı (`.github/workflows/ci.yml`) her gönderimde şunları çalıştırır: kod denetimi, tür denetimi, birim testleri, derleme ve şablonun Zotero açılış testi.
+GitHub'daki CI iş akışı (`.github/workflows/ci.yml`) her gönderimde şunları çalıştırır: kod denetimi, tür denetimi, birim testleri, derleme ve Zotero açılış testi (`test/startup.test.ts`).
 
 ## 2. Canlı kaynak kontrolü
 
@@ -147,7 +149,7 @@ Test adları koddaki İngilizce adlarıyla bırakıldı; arandığında bulunabi
 | 10.0.9 | macOS    | Geliştirici 0.2–0.8.2 ile kullandı: katalog penceresi, katalog güncelleme, kılavuz ekleme, sağ tık menüleri, 0.8.2'deki açılır liste düzeltmesi. |
 | 10.0.9 | macOS    | **Henüz çalıştırılmadı:** Kılavuz Paneli (0.6), otomatik kontrol (0.7), karşılaştırma ve arşiv (0.8), klavye değişiklikleri (1.0).               |
 | 8, 9   | hepsi    | Manifest izin veriyor (`strict_min_version` 8.0); denenmedi.                                                                                     |
-| 10     | Linux    | Yalnızca CI: şablonun açılış testi eklentiyi Zotero'ya kurar ve geçer. Başka bir şey çalıştırılmadı.                                             |
+| 10     | Linux    | Yalnızca CI: açılış testi eklentiyi Zotero'ya kurar ve geçer. Başka bir şey çalıştırılmadı.                                                      |
 | 10     | Windows  | Denenmedi. Depolama `PathUtils`/`IOUtils` kullanır; sabit yazılmış yol yok.                                                                      |
 | 11+    | hepsi    | Denenene kadar izin yok (`strict_max_version` 10.*).                                                                                             |
 

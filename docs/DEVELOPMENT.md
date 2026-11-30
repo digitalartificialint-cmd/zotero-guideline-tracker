@@ -9,7 +9,7 @@ npm run test:unit   # Node birim testleri (Zotero gerektirmez)
 npm run typecheck
 npm run lint:check
 npm start           # .env ile ayrı geliştirme profilinde Zotero başlatır (hot reload)
-npm test            # Şablonun Zotero içi testleri (.env ve geliştirme profili gerekir)
+npm test            # Zotero içi açılış testi (test/) (.env ve geliştirme profili gerekir)
 ```
 
 ## Ayrı geliştirme profili (macOS)

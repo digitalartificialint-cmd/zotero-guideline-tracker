@@ -1,48 +1,36 @@
+# Checks every push to main and every pull request. The job names (lint,
+# build, test) are the required status checks of the protected main branch.
 name: CI
 
 on:
   push:
-    branches:
-      - main
+    branches: [main]
   pull_request:
-    branches:
-      - main
+    branches: [main]
 
 jobs:
   lint:
     runs-on: ubuntu-latest
-    env:
-      GITHUB_TOKEN: ${{ secrets.GitHub_TOKEN }}
     steps:
-      - name: Setup JS
-        uses: zotero-plugin-dev/workflows/setup-js@main
-      - name: Run Lint
-        run: npm run lint:check
-      - name: Type check
-        run: npm run typecheck
-      - name: Unit tests
-        run: npm run test:unit
+      - uses: zotero-plugin-dev/workflows/setup-js@main
+      - run: npm run lint:check
+      - run: npm run typecheck
+      - run: npm run test:unit
 
   build:
     runs-on: ubuntu-latest
-    env:
-      GITHUB_TOKEN: ${{ secrets.GitHub_TOKEN }}
     steps:
-      - name: Setup JS
-        uses: zotero-plugin-dev/workflows/setup-js@main
-      - name: Run Build
-        run: npm run build
-      - name: Upload build result
-        uses: actions/upload-artifact@v4
+      - uses: zotero-plugin-dev/workflows/setup-js@main
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
         with:
-          name: build-result
-          path: .scaffold/build
+          name: xpi
+          path: .scaffold/build/*.xpi
 
+  # Starts Zotero with the plugin installed and runs test/ inside it.
   test:
     runs-on: ubuntu-latest
-    needs:
-      - build
+    needs: build
     steps:
-      - name: Setup JS
-        uses: zotero-plugin-dev/workflows/setup-js@main
-      - run: npm run test
+      - uses: zotero-plugin-dev/workflows/setup-js@main
+      - run: npm test

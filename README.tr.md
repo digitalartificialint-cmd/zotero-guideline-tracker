@@ -6,7 +6,7 @@ Klinisyenler ve araştırmacılar için bir Zotero eklentisi. Klinik uygulama k�
 
 Kılavuzları yorumlamaz, klinik öneri üretmez. Her bulgu kaynağına bağlanır. Onayınız olmadan kütüphanenizde hiçbir şey değiştirilmez veya silinmez.
 
-Sürüm 1.0.0 · Arayüz Türkçe ve İngilizce · Lisans AGPL-3.0-or-later
+Sürüm 1.1.0 · Arayüz Türkçe ve İngilizce · Ticari olmayan kullanım için ücretsiz ([lisans](#lisans))
 
 ## Neler yapar
 
@@ -122,7 +122,16 @@ Ne gönderilir:
 
 ## Lisans
 
-AGPL-3.0-or-later ([LICENSE](LICENSE)).
+1.1.0 sürümünden itibaren **PolyForm Noncommercial License 1.0.0** ([LICENSE](LICENSE)). Lisansın bağlayıcı metni İngilizcedir; aşağısı özettir.
 
-- Eklenti [windingwind/zotero-plugin-template](https://github.com/windingwind/zotero-plugin-template) (AGPL-3.0-or-later) üzerine kuruludur.
-- İçinde [zotero-plugin-toolkit](https://github.com/windingwind/zotero-plugin-toolkit) (MIT) bulunur; ayrıntı [addon/THIRD-PARTY-NOTICES.txt](addon/THIRD-PARTY-NOTICES.txt).
+- **Serbest:**
+  - Kişisel kullanım: öğrenim, araştırma, hobi.
+  - Ticari olmayan kurumların kullanımı: üniversiteler ve diğer eğitim kurumları, kamu araştırma kurumları, kamu sağlığı ve güvenliği kuruluşları, hayır kurumları ve devlet kurumları. Kurumun nasıl finanse edildiği fark etmez.
+  - Bu amaçlarla değiştirip paylaşmak; lisans metni ve `Required Notice:` satırı korunarak.
+- **Yasak:** her türlü ticari kullanım. Buna şunlar girer: eklentiyi veya değiştirilmiş sürümünü satmak, ücretli bir ürüne ya da hizmete koymak, şirketlerin ve kâr amaçlı kurumların kullanımı (özel hastaneler ve muayenehaneler dahil).
+- **Ticari kullanım:** telif sahibinden ayrı, yazılı bir lisans gerekir; [Issues](https://github.com/digitalartificialint-cmd/zotero-guideline-tracker/issues) üzerinden sorabilirsiniz.
+- **Eski sürümler:** **1.0.0** ve öncesi AGPL-3.0-or-later ile yayımlandı; o kopyalar o lisansla kalır.
+- **İçindeki kod:** eklentinin içinde [zotero-plugin-toolkit](https://github.com/windingwind/zotero-plugin-toolkit) (MIT) bulunur; kendi lisansı geçerlidir. Ayrıntı [addon/THIRD-PARTY-NOTICES.txt](addon/THIRD-PARTY-NOTICES.txt)'de.
+- **Derleme aracı:** [zotero-plugin-scaffold](https://github.com/zotero-plugin-dev/zotero-plugin-scaffold) yalnızca derlemede kullanılır, eklentinin parçası değildir.
+
+Bu bir hukuki görüş değildir.

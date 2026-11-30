@@ -17,12 +17,12 @@
 - [x] Derleme ve XPI; elle kurulum adımları README'de
 - [x] README, docs/PRD.md, docs/ARCHITECTURE.md, docs/ROADMAP.md, TASKS.md, CHANGELOG.md
 - [ ] **GuidelineTrackerDev profilinde elle deneme** (docs/MANUAL-TESTS.md) — henüz yapılmadı
-- [x] Şablonun Zotero içi testi (`npm test`) — 1.0.0'dan beri CI'da Linux'ta çalışıyor ve geçiyor
+- [x] Zotero içi açılış testi (`npm test`) — CI'da Linux'ta çalışıyor
 
 ### Kararlar (1.0.0'da kapandı)
 
 - **Eklenti kimliği:** `guideline-tracker@example.org` kalıcı oldu (yayından sonra değiştirilemez). Güncelleme adresi GitHub sürümleri.
-- **Lisans:** AGPL-3.0-or-later (şablon AGPL olduğu için).
+- **Lisans:** 1.0.0 için AGPL-3.0-or-later; 1.1.0'dan itibaren PolyForm Noncommercial 1.0.0 (şablon kodu yeniden yazıldı).
 - **Zotero sürümü:** `strict_max_version` 10.* (8.0–10.x); Zotero 11 denenene kadar kapalı.
 
 ## Faz 2 — Katalog verisi + PubMed/Crossref keşfi (v0.2.0) — yapıldı
@@ -223,7 +223,7 @@ Kullanıcı kararıyla (2026-11-30) yapılmadı; eklenti hiçbir yapay zekâ hiz
   - eski tarih için renk dışı işaret;
   - hareket azaltma.
 - [x] Belgeler: README (en) + README.tr.md, docs/DEVELOPMENT.md, docs/MANUAL-TESTS.md (1–48), docs/RELEASE.md; bütün İngilizce belgelerin `.tr.md` karşılıkları
-- [x] Lisans: AGPL-3.0-or-later korundu (şablon AGPL). XPI'da LICENSE.txt ve THIRD-PARTY-NOTICES.txt var; bir testle denetleniyor (tests/unit/license.test.ts).
+- [x] Lisans (1.0.0): AGPL-3.0-or-later (şablon AGPL; 1.1.0'da değişti). XPI'da LICENSE.txt ve THIRD-PARTY-NOTICES.txt var; bir testle denetleniyor (tests/unit/license.test.ts).
 - [x] XPI dağıtımı: GitHub sürümünde update.json/XPI adresleri; CI birim testlerini çalıştırıyor
 - [ ] Zotero içinde elle testler (panel, zamanlayıcı, karşılaştırma, klavye, kurulum/yükseltme/kaldırma) — docs/RELEASE.tr.md §7
 - [ ] Windows ve Zotero 8/9'da deneme (Linux: yalnızca CI açılış testi)
@@ -231,6 +231,18 @@ Kullanıcı kararıyla (2026-11-30) yapılmadı; eklenti hiçbir yapay zekâ hiz
   - GitHub sürümü v1.0.0 (XPI + `release` etiketinde update.json).
   - CI yeşil: lint, tür denetimi, birim testleri, derleme, Linux'ta Zotero açılış testi.
 - [x] `main` dalı korundu: silme ve zorla üzerine yazma kapalı; PR'lar lint/build/test geçmeden birleştirilemez
+
+## 1.1.0 — Ticari olmayan lisans
+
+- [x] Lisans PolyForm Noncommercial 1.0.0 oldu (kullanıcı kararı); 1.0.0 AGPL olarak kalıyor
+- [x] Şablondan gelen kod yeniden yazıldı:
+  - yeni dosyalar: bootstrap.js, src/main.ts, src/lifecycle.ts, src/platform/ (dil, ayarlar, pencereler, günlük, bildirimler, dosya penceresi);
+  - şablonun utils/hooks/addon/index dosyaları kaldırıldı;
+  - yeni simgeler;
+  - kendi derleme ayarımız, CI/yayın iş akışları, dependabot, .env.example, eslint ayarı;
+  - VS Code ayarları ve şablon botları kaldırıldı.
+- [x] Testler: lisans metni, Required Notice, bildirim dosyası, şablon dosyalarının yokluğu (196 birim testi)
+- [ ] Zotero içinde çalıştırma (açılış, menüler, ayarlar sayfası, bildirimler, dışa aktarma penceresi) — Linux'ta CI açılış testi; macOS'ta kullanıcı
 
 ## Sıradaki
 
