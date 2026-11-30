@@ -1,0 +1,27 @@
+pref-title = Kılavuz Takibi
+pref-tracking-enabled =
+    .label = Kılavuz takip işlemlerini etkinleştir
+pref-auto-check =
+    .label = Takip edilen kılavuzları otomatik kontrol et
+pref-interval = Kontrol aralığı:
+pref-interval-6 =
+    .label = 6 saatte bir
+pref-interval-12 =
+    .label = 12 saatte bir
+pref-interval-24 =
+    .label = 24 saatte bir
+pref-interval-168 =
+    .label = Haftada bir
+pref-notify =
+    .label = Yeni sürüm adaylarını ve katalogdaki yeni kılavuzları bildir
+pref-track-drafts =
+    .label = Taslakları (görüşe açık sürümler) da bildir
+pref-auto-pdf =
+    .label = Otomatik kontrolden sonra eksik tam metin PDF'leri ekle (yalnızca izinli kaynaklar)
+pref-scheduler-note = Yalnızca Zotero açıkken çalışır. Gecikmiş bir kontrol Zotero açıldıktan yaklaşık iki dakika sonra başlar. Tüm katalog en çok haftada bir yenilenir; sürekli hata veren bir kaynak bir süre atlanır. Her bulgu bir kez bildirilir. Hiçbir şey otomatik kabul edilmez veya değiştirilmez.
+pref-help = { $name } Derleme { $version } { $time }
+pref-sources-title = Veri kaynakları
+pref-sources-note = Katalog PubMed (NCBI) ve Crossref'ten çekilir. İki alan da isteğe bağlıdır; e-posta NCBI ve Crossref'in yoğun kullanımda size ulaşmasını sağlar, NCBI API anahtarı daha hızlı istek yapılmasına izin verir.
+pref-contact-email = İletişim e-postası (isteğe bağlı):
+pref-ncbi-key = NCBI API anahtarı (isteğe bağlı):
+pref-collection-root = Katalog koleksiyonu adı (boş = “Kılavuzlar”):

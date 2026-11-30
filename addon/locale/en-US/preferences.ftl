@@ -1,0 +1,27 @@
+pref-title = Guideline Tracker
+pref-tracking-enabled =
+    .label = Enable guideline tracking actions
+pref-auto-check =
+    .label = Check tracked guidelines automatically
+pref-interval = Check interval:
+pref-interval-6 =
+    .label = Every 6 hours
+pref-interval-12 =
+    .label = Every 12 hours
+pref-interval-24 =
+    .label = Every 24 hours
+pref-interval-168 =
+    .label = Every week
+pref-notify =
+    .label = Notify me about new version candidates and new catalog guidelines
+pref-track-drafts =
+    .label = Include drafts (consultation versions) in notifications
+pref-auto-pdf =
+    .label = After an automatic check, add missing full-text PDFs (permitted sources only)
+pref-scheduler-note = Runs only while Zotero is open. A check that is overdue starts about two minutes after Zotero opens. The whole catalog is refreshed at most once a week; a source that keeps failing is skipped for a while. Each finding is notified once. Nothing is accepted or replaced automatically.
+pref-help = { $name } Build { $version } { $time }
+pref-sources-title = Data sources
+pref-sources-note = The catalog is fetched from PubMed (NCBI) and Crossref. Both fields are optional; an email lets NCBI and Crossref contact you about heavy use, and an NCBI API key allows faster requests.
+pref-contact-email = Contact email (optional):
+pref-ncbi-key = NCBI API key (optional):
+pref-collection-root = Catalog collection name (empty = “Clinical Guidelines”):

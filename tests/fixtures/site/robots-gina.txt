@@ -1,0 +1,8 @@
+# Synthetic robots.txt written for ZGT tests.
+User-agent: SomeAIBot
+Disallow: /
+
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+Disallow: /wp-content/uploads/private/
